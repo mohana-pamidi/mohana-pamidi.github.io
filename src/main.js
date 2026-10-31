@@ -1,7 +1,4 @@
 import "./style.css";
-import { startSky } from "./sky.js";
+import { startSky } from "./sky3d.js";
 
-
-const BIRTH_DATE = "2006-04-10";
-
-startSky(document.getElementById("sky"), BIRTH_DATE);
+startSky(document.getElementById("sky"));

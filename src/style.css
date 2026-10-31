@@ -1,7 +1,8 @@
 :root {
-  --bg: #05070f;
-  --fg: #e8ecf5;
+  --bg: #000002;
+  --fg: #f7f9fc;
   --muted: #8d99b8;
+  --sidebar-width: 200px;
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -12,14 +13,19 @@
 }
 
 html, body {
-  height: 100%;
   margin: 0;
+  height: 100%;
 }
 
 body {
   background: var(--bg);
   color: var(--fg);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Only the home page is a single full-screen view */
+body.home {
+  height: 100%;
   overflow: hidden;
 }
 
@@ -31,7 +37,37 @@ body {
   z-index: 0;
 }
 
-main {
+/* Sidebar navigation */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--sidebar-width);
+  padding: 2.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background: rgba(5, 7, 15, 0.6);
+  backdrop-filter: blur(6px);
+  z-index: 2;
+}
+
+.sidebar a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 1rem;
+  padding: 0.25rem 0;
+  transition: color 0.2s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+  color: var(--fg);
+}
+
+/* Home page layout */
+body.home main {
   position: relative;
   z-index: 1;
   height: 100%;
@@ -39,20 +75,69 @@ main {
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
-  padding: 0 8vw;
+  padding: 0 8vw 0 calc(var(--sidebar-width) + 8vw);
+  pointer-events: none; /* lets drag-to-look work over the text */
 }
 
-h1 {
+body.home h1 {
   margin: 0;
   font-size: clamp(3.5rem, 13vw, 10rem);
   font-weight: 300;
   letter-spacing: -0.03em;
   line-height: 1;
-  text-align: left;
 }
 
-.tagline {
+body.home .tagline {
   margin: 1.25rem 0 0;
   color: var(--muted);
   font-size: clamp(1rem, 2vw, 1.25rem);
+}
+
+/* Content pages (missions, publications) */
+.content {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin-left: calc(var(--sidebar-width) + 4vw);
+  padding: 5rem 2rem 4rem 0;
+}
+
+.content h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+
+.content p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* Narrow screens: move the sidebar to the top */
+@media (max-width: 640px) {
+  :root {
+    --sidebar-width: 0px;
+  }
+
+  .sidebar {
+    right: 0;
+    bottom: auto;
+    width: auto;
+    flex-direction: row;
+    justify-content: center;
+    gap: 1.25rem;
+    padding: 1rem;
+  }
+
+  body.home main {
+    padding-top: 4rem;
+    padding-left: 8vw;
+  }
+
+  .content {
+    margin-left: 0;
+    padding-top: 5rem;
+    padding-left: 8vw;
+  }
 }
