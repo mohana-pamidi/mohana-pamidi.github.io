@@ -1,7 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Nunito:wght@400;600&display=swap");
 :root {
   --font-display: "Silkscreen", Georgia, serif;
-  --bg: #15112e;
+  --bg: #150026;
   --fg: #f3ecff;
   --muted: #8d99b8;
   --sidebar-width: 200px;

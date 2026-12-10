@@ -48,12 +48,12 @@ const fragmentShader = /* glsl */ `
 export async function startSky(canvas, url = `${import.meta.env.BASE_URL}sky.json`) {
   const stars = await fetch(url).then((r) => r.json());
 
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.setPixelRatio(window.devicePixelRatio);
   renderer.setSize(window.innerWidth, window.innerHeight, false);
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x05070f);
+//  scene.background = new THREE.Color(0x05070f);
 
   const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.1, 2000);
   camera.rotation.order = "YXZ";
