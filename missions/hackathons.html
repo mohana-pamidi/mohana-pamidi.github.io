@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Hackathons · Missions · Mohana</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><text y='9' font-size='9'>✦</text></svg>" />
+  </head>
+  <body>
+    <canvas id="sky" aria-hidden="true"></canvas>
+
+    <nav class="sidebar">
+      <a href="../">Home</a>
+      <a href="../missions.html" class="active">Missions</a>
+      <div class="sub-nav">
+        <a href="./labs.html">Labs</a>
+        <a href="./hackathons.html" class="active">Hackathons</a>
+        <a href="./case-studies.html">Case Studies</a>
+      </div>
+      <a href="../publications.html">Publications</a>
+      <a href="../journey.html">Journey</a>
+      <span class="wasd-hint">[ W / S ] navigate</span>
+    </nav>
+
+    <section class="content">
+      <h1>Hackathons</h1>
+      <p>Competitive builds and 24–48 hour engineering sprints. High-pressure environments that reward rapid iteration and creative problem-solving.</p>
+
+      <div class="entry-grid">
+
+        <div class="entry-card">
+          <h3>HackMIT — SensorFuse</h3>
+          <span class="status-badge complete">Complete</span>
+          <p>Real-time multi-sensor fusion pipeline fusing LiDAR, camera, and IMU streams for autonomous navigation in GPS-denied environments. Placed top 5 in hardware track.</p>
+          <div class="tags">
+            <span class="tag">C++</span>
+            <span class="tag">ROS2</span>
+            <span class="tag">LiDAR</span>
+            <span class="tag">Kalman Filter</span>
+          </div>
+        </div>
+
+        <div class="entry-card">
+          <h3>TreeHacks — MemoryMap</h3>
+          <span class="status-badge complete">Complete</span>
+          <p>Spatial memory aid for early-stage dementia patients. Maps significant life locations to a personalized 3D globe — triggering audio prompts via geofence proximity.</p>
+          <div class="tags">
+            <span class="tag">React</span>
+            <span class="tag">Three.js</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">Geolocation API</span>
+          </div>
+        </div>
+
+        <div class="entry-card">
+          <h3>HopHacks — GridSense</h3>
+          <span class="status-badge complete">Complete</span>
+          <p>Anomaly detection system for smart power grids. ML model trained on historical load data to flag equipment failures before they cascade into outages.</p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">scikit-learn</span>
+            <span class="tag">FastAPI</span>
+            <span class="tag">Time-Series</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
