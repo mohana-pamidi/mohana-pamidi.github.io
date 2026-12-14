@@ -1,7 +1,9 @@
 import "./style.css";
 import { startSky } from "./sky3d.js";
+import { loadPageContent } from "./content.js";
 
 startSky(document.getElementById("sky"));
+loadPageContent();
 
 // ── WASD Navigation ──────────────────────────────────────────────────────────
 // Page order: Home → Missions → Labs → Hackathons → Case Studies → Publications → Journey

@@ -1,0 +1,27 @@
+{
+  "title": "Hackathons",
+  "intro": "Competitive builds and 24–48 hour engineering sprints. High-pressure environments that reward rapid iteration and creative problem-solving.",
+  "entries": [
+    {
+      "title": "HackMIT — SensorFuse",
+      "status": "complete",
+      "statusLabel": "Complete",
+      "description": "Real-time multi-sensor fusion pipeline fusing LiDAR, camera, and IMU streams for autonomous navigation in GPS-denied environments. Placed top 5 in hardware track.",
+      "tags": ["C++", "ROS2", "LiDAR", "Kalman Filter"]
+    },
+    {
+      "title": "TreeHacks — MemoryMap",
+      "status": "complete",
+      "statusLabel": "Complete",
+      "description": "Spatial memory aid for early-stage dementia patients. Maps significant life locations to a personalized 3D globe — triggering audio prompts via geofence proximity.",
+      "tags": ["React", "Three.js", "Node.js", "Geolocation API"]
+    },
+    {
+      "title": "HopHacks — GridSense",
+      "status": "complete",
+      "statusLabel": "Complete",
+      "description": "Anomaly detection system for smart power grids. ML model trained on historical load data to flag equipment failures before they cascade into outages.",
+      "tags": ["Python", "scikit-learn", "FastAPI", "Time-Series"]
+    }
+  ]
+}

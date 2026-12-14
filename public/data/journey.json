@@ -1,0 +1,39 @@
+{
+  "title": "Journey",
+  "intro": "The character Arc",
+  "range": "Present — 2024",
+  "events": [
+    {
+      "date": "Spring 2027",
+      "status": "ongoing",
+      "statusLabel": "Upcoming",
+      "title": "Controls Engineer · SpaceX",
+      "description": "Starship Launch Hardware-Robotics/Vision/SCADA",
+      "tags": ["SpaceX", "Controls Engineer", "GNC"]
+    },
+    {
+      "date": "May 2026",
+      "status": "complete",
+      "statusLabel": "Robotics",
+      "title": "Robotics Systems Intern · Blue Origin",
+      "description": "Rienforcement Learning for Lunar Autonomy",
+      "tags": ["Blue Origin", "Aerospace"]
+    },
+    {
+      "date": "2025 · Trustworthy Engineered Autonomy Lab",
+      "status": "ongoing",
+      "statusLabel": "Multi-Agent systems",
+      "title": "Placeholder Milestone",
+      "description": "Placeholder entry for projects, leadership roles, competitions, or research updates between Fall 2024 and May 2026.",
+      "tags": ["Robotics", "f1TENTH", "Autonomous Defensive Manuvering" ]
+    },
+    {
+      "date": "Fall 2024",
+      "status": "complete",
+      "statusLabel": "Milestone",
+      "title": "University of Florida · Machine Intelligence Lab (MIL)",
+      "description": "Started Computer Engineering at UF and joined the Machine Intelligence Lab (MIL). Placeholder for early projects, coursework, and research onboarding.",
+      "tags": ["UF", "MIL", "CpE"]
+    }
+  ]
+}

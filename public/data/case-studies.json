@@ -1,0 +1,27 @@
+{
+  "title": "Case Studies",
+  "intro": "Structured post-mortems and applied analysis. Documented from first principles — architectural decisions, measured outcomes, lessons extracted.",
+  "entries": [
+    {
+      "title": "Case Study: Latency at Scale",
+      "status": "complete",
+      "statusLabel": "Complete",
+      "description": "End-to-end analysis of a backend service degrading under high concurrency. Traced root cause to connection pool exhaustion; documented mitigation and architectural redesign.",
+      "tags": ["Go", "PostgreSQL", "Prometheus", "Systems Design"]
+    },
+    {
+      "title": "Case Study: Embedded OS Scheduler",
+      "status": "complete",
+      "statusLabel": "Complete",
+      "description": "Comparative study of preemptive vs. cooperative scheduling on a bare-metal ARM Cortex-M4. Benchmarked context-switch overhead, jitter, and worst-case latency across workload profiles.",
+      "tags": ["C", "ARM Cortex-M4", "FreeRTOS", "Embedded Systems"]
+    },
+    {
+      "title": "Case Study: Compiler Optimizations",
+      "status": "ongoing",
+      "statusLabel": "Ongoing",
+      "description": "Investigating the impact of LLVM optimization passes (O2 vs O3 vs PGO) on a custom DSP pipeline. Profiling pipeline throughput, register pressure, and vectorization efficacy.",
+      "tags": ["LLVM", "C++", "Perf", "Compilers"]
+    }
+  ]
+}

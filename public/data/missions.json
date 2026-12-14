@@ -1,0 +1,27 @@
+{
+  "title": "Missions",
+  "intro": "Dispatches from the field — experiments, competitive builds, and deep-dive analyses.\nSelect a category to begin your debrief.",
+  "panels": [
+    {
+      "tag": "Category 01",
+      "title": "Labs",
+      "description": "Research experiments, independent investigations, and prototype systems. The workshop where hypotheses become hardware — or at least working code.",
+      "cta": "→ Explore Labs",
+      "href": "missions/labs.html"
+    },
+    {
+      "tag": "Category 02",
+      "title": "Hackathons",
+      "description": "Competitive builds and rapid-prototyping events. 24–48 hour sprints that test engineering instincts under pressure. Some missions were won. All were learned from.",
+      "cta": "→ Explore Hackathons",
+      "href": "missions/hackathons.html"
+    },
+    {
+      "tag": "Category 03",
+      "title": "Case Studies",
+      "description": "Applied analysis and documented outcomes. Structured post-mortems on complex systems — from architectural decisions to measured results.",
+      "cta": "→ Explore Case Studies",
+      "href": "missions/case-studies.html"
+    }
+  ]
+}
