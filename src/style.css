@@ -1,7 +1,7 @@
-@import url("https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Nunito:wght@400;600&display=swap");
+@import url("https://fonts.google.com/specimen/Share+Tech+Mono?preview.script=Latn");
 :root {
   --font-display: "Silkscreen", Georgia, serif;
-  --bg: #150026;
+  --bg: #000000;
   --fg: #f3ecff;
   --muted: #8d99b8;
   --sidebar-width: 200px;
@@ -281,13 +281,15 @@ body.home {
   flex: 1;
 }
 
-.entry-card .tags {
+.entry-card .tags,
+.timeline-card .tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
 }
 
-.entry-card .tag {
+.entry-card .tag,
+.timeline-card .tag {
   font-size: 0.6rem;
   font-family: var(--font-display);
   letter-spacing: 0.06em;
@@ -327,6 +329,168 @@ body.home {
   color: rgba(240, 130, 130, 0.85);
 }
 
+/* ── Journey alternating timeline ─────────────────────────────────────────── */
+.timeline-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 2rem;
+  margin-bottom: 1.5rem;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(180, 150, 255, 0.85);
+}
+
+.timeline-range {
+  padding: 0.3rem 0.85rem;
+  background: rgba(120, 80, 220, 0.14);
+  border: 1px solid rgba(180, 150, 255, 0.25);
+  border-radius: 999px;
+}
+
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0.6rem;
+  bottom: 0.6rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    rgba(180, 150, 255, 0.65),
+    rgba(120, 80, 220, 0.3),
+    rgba(100, 150, 255, 0.55)
+  );
+  border-radius: 999px;
+}
+
+.timeline-item {
+  position: relative;
+  width: 50%;
+}
+
+.timeline-item:nth-child(odd) {
+  align-self: flex-start;
+  padding-right: 2.25rem;
+}
+
+.timeline-item:nth-child(even) {
+  align-self: flex-end;
+  padding-left: 2.25rem;
+}
+
+.timeline-marker {
+  position: absolute;
+  top: 1.35rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #15112e;
+  border: 2px solid rgba(180, 150, 255, 0.9);
+  box-shadow: 0 0 10px rgba(180, 150, 255, 0.65);
+  transition: transform 0.2s, box-shadow 0.2s;
+  z-index: 1;
+}
+
+.timeline-item:nth-child(odd) .timeline-marker {
+  right: -6px;
+}
+
+.timeline-item:nth-child(even) .timeline-marker {
+  left: -6px;
+}
+
+.timeline-item:hover .timeline-marker {
+  transform: scale(1.2);
+  box-shadow: 0 0 16px rgba(180, 150, 255, 0.95);
+}
+
+.timeline-item.is-placeholder .timeline-marker {
+  border-style: dashed;
+  border-color: rgba(141, 153, 184, 0.65);
+  box-shadow: none;
+}
+
+.timeline-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1.2rem 1.25rem;
+  background: rgba(10, 8, 30, 0.55);
+  border: 1px solid rgba(180, 150, 255, 0.16);
+  border-radius: 8px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45), 0 0 30px rgba(100, 60, 200, 0.05);
+  transition: border-color 0.25s, box-shadow 0.25s, transform 0.2s;
+}
+
+.timeline-item.is-placeholder .timeline-card {
+  border-style: dashed;
+  border-color: rgba(141, 153, 184, 0.28);
+  opacity: 0.85;
+}
+
+.timeline-card:hover {
+  border-color: rgba(160, 110, 255, 0.4);
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.55), 0 0 50px rgba(120, 70, 220, 0.14);
+}
+
+.timeline-item:nth-child(odd) .timeline-card:hover {
+  transform: translateX(-3px);
+}
+
+.timeline-item:nth-child(even) .timeline-card:hover {
+  transform: translateX(3px);
+}
+
+.timeline-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.timeline-date {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(180, 150, 255, 0.9);
+}
+
+.timeline-card h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--fg);
+}
+
+.timeline-card p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.timeline-card .tags {
+  margin-top: 0.15rem;
+}
+
 /* Home page layout */
 body.home main {
   position: relative;
@@ -364,6 +528,10 @@ body.home .tagline {
   padding: 5rem 2rem 4rem 0;
 }
 
+.content.content-wide {
+  max-width: 960px;
+}
+
 
 
 .content h1 {
@@ -377,6 +545,37 @@ body.home .tagline {
 .content p {
   color: var(--muted);
   line-height: 1.6;
+}
+
+@media (max-width: 760px) {
+  .timeline-header {
+    justify-content: flex-start;
+  }
+
+  .timeline::before {
+    left: 0.45rem;
+    transform: none;
+  }
+
+  .timeline-item,
+  .timeline-item:nth-child(odd),
+  .timeline-item:nth-child(even) {
+    width: 100%;
+    align-self: stretch;
+    padding-left: 1.75rem;
+    padding-right: 0;
+  }
+
+  .timeline-item:nth-child(odd) .timeline-marker,
+  .timeline-item:nth-child(even) .timeline-marker {
+    left: calc(0.45rem - 5px);
+    right: auto;
+  }
+
+  .timeline-item:nth-child(odd) .timeline-card:hover,
+  .timeline-item:nth-child(even) .timeline-card:hover {
+    transform: translateX(3px);
+  }
 }
 
 /* Narrow screens: move the sidebar to the top */
