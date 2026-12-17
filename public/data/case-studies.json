@@ -3,7 +3,7 @@
   "intro": "Structured post-mortems and applied analysis. Documented from first principles — architectural decisions, measured outcomes, lessons extracted.",
   "entries": [
     {
-      "title": "Case Study: Latency at Scale",
+      "title": "NeuraIPS 2026 - reply",
       "status": "complete",
       "statusLabel": "Complete",
       "description": "End-to-end analysis of a backend service degrading under high concurrency. Traced root cause to connection pool exhaustion; documented mitigation and architectural redesign.",

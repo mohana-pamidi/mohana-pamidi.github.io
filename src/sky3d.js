@@ -81,7 +81,7 @@ export async function startSky(canvas, url = `${import.meta.env.BASE_URL}sky.jso
     // Brighter stars (lower magnitude) are larger and more opaque
     const brightness = Math.min(1, Math.max(0.4, (6.5 - s.mag) / 8));
     colors.set([1, 1, 1], i * 3); // white; tint here if you want warm/cool stars
-    sizes[i] = 5 + brightness * 5;
+    sizes[i] = (5 + brightness * 5) * 0.8;
     brights[i] = brightness;
 
     // Random per-star phase and speed so stars don't pulse in unison
