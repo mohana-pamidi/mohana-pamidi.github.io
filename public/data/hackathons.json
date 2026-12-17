@@ -3,25 +3,36 @@
   "intro": "Competitive builds and 24–48 hour engineering sprints. High-pressure environments that reward rapid iteration and creative problem-solving.",
   "entries": [
     {
-      "title": "HackMIT — SensorFuse",
+      "title": "AI GatorHack 2026 — NeuroSim",
       "status": "complete",
-      "statusLabel": "Complete",
-      "description": "Real-time multi-sensor fusion pipeline fusing LiDAR, camera, and IMU streams for autonomous navigation in GPS-denied environments. Placed top 5 in hardware track.",
-      "tags": ["C++", "ROS2", "LiDAR", "Kalman Filter"]
+      "statusLabel": "Winner - Top 10 overall",
+      "description": "Learing/research tool to map disease genes to affected neurons and simulate how damage spreads through the fly brain, making neural circuits easier to research, visualize, and learn.",
+      "tags": ["Python", "numpy", "pandas", "NeuroLib"],
+      "devpost": ""
     },
     {
-      "title": "TreeHacks — MemoryMap",
+      "title": "WingHacks 2026— FinePrint",
       "status": "complete",
       "statusLabel": "Complete",
       "description": "Spatial memory aid for early-stage dementia patients. Maps significant life locations to a personalized 3D globe — triggering audio prompts via geofence proximity.",
-      "tags": ["React", "Three.js", "Node.js", "Geolocation API"]
+      "tags": ["React", "Three.js", "Node.js", "Geolocation API"],
+      "devpost": ""
     },
     {
-      "title": "HopHacks — GridSense",
+      "title": "Winghacks 2025 — Gator Gaurdian",
       "status": "complete",
       "statusLabel": "Complete",
       "description": "Anomaly detection system for smart power grids. ML model trained on historical load data to flag equipment failures before they cascade into outages.",
-      "tags": ["Python", "scikit-learn", "FastAPI", "Time-Series"]
+      "tags": ["Python", "scikit-learn", "FastAPI", "Time-Series"],
+      "devpost": ""
+    },
+    {
+      "title": "Swamphacks 2024—Duckie AI Venture",
+      "status": "complete",
+      "statusLabel": "Complete",
+      "description": "Anomaly detection system for smart power grids. ML model trained on historical load data to flag equipment failures before they cascade into outages.",
+      "tags": ["Python", "scikit-learn", "FastAPI", "Time-Series"],
+      "devpost": ""
     }
   ]
 }

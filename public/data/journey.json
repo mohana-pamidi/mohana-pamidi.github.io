@@ -9,22 +9,22 @@
       "statusLabel": "Upcoming",
       "title": "Controls Engineer · SpaceX",
       "description": "Starship Launch Hardware-Robotics/Vision/SCADA",
-      "tags": ["SpaceX", "Controls Engineer", "GNC"]
+      "tags": ["SpaceX", "Controls Engineer"]
     },
     {
       "date": "May 2026",
       "status": "complete",
       "statusLabel": "Robotics",
       "title": "Robotics Systems Intern · Blue Origin",
-      "description": "Rienforcement Learning for Lunar Autonomy",
-      "tags": ["Blue Origin", "Aerospace"]
+      "description": "Reinforcement Learning for Lunar Autonomy",
+      "tags": ["Blue Origin", "GNC"]
     },
     {
       "date": "2025 · Trustworthy Engineered Autonomy Lab",
       "status": "ongoing",
-      "statusLabel": "Multi-Agent systems",
+      "statusLabel": "Multi-Agent autonomous systems",
       "title": "Placeholder Milestone",
-      "description": "Placeholder entry for projects, leadership roles, competitions, or research updates between Fall 2024 and May 2026.",
+      "description": "Joined autononmous defensive Manuevering for F1TENTH Racing project",
       "tags": ["Robotics", "f1TENTH", "Autonomous Defensive Manuvering" ]
     },
     {

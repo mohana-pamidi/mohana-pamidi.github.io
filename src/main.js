@@ -6,7 +6,7 @@ startSky(document.getElementById("sky"));
 loadPageContent();
 
 // ── WASD Navigation ──────────────────────────────────────────────────────────
-// Page order: Home → Missions → Labs → Hackathons → Case Studies → Publications → Journey
+// Page order: Index → Missions → Labs → Hackathons → Case Studies → Publications → Journey
 const NAV_ORDER = [
   "/",
   "/missions.html",

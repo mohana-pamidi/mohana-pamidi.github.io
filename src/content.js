@@ -28,7 +28,7 @@ function renderStatusBadge(status, label) {
   return el("span", cls, label);
 }
 
-function renderHome(root, data) {
+function renderIndex(root, data) {
   const frag = document.createDocumentFragment();
   if (data.title) frag.appendChild(el("h1", null, data.title));
   if (data.subtitle !== undefined) {
@@ -63,6 +63,13 @@ function renderEntries(entries) {
     if (entry.description) card.appendChild(el("p", null, entry.description));
     const tags = renderTags(entry.tags);
     if (tags) card.appendChild(tags);
+    if (entry.devpost && /^https?:\/\//i.test(entry.devpost)) {
+      const link = el("a", "cta", "→ Devpost");
+      link.href = entry.devpost;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      card.appendChild(link);
+    }
     grid.appendChild(card);
   }
   return grid;
@@ -146,8 +153,8 @@ export async function loadPageContent() {
     if (!res.ok) throw new Error(`Failed to load ${url}: ${res.status}`);
     const data = await res.json();
 
-    if (page === "home") {
-      renderHome(root, data);
+    if (page === "index") {
+      renderIndex(root, data);
     } else {
       renderContentPage(root, data);
     }
