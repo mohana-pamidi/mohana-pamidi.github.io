@@ -1,5 +1,14 @@
 {
   "title": "Publications",
-  "intro": "Placeholder for papers, posters, and articles.",
-  "entries": []
+  "intro": "Papers, preprints, and research manuscripts.",
+  "layout": "minimal",
+  "entries": [
+    {
+      "title": "Incoming Paper — IROS Submission (Placeholder)",
+      "status": "ongoing",
+      "statusLabel": "Incoming · IROS",
+      "description": "Placeholder for an upcoming robotics research manuscript currently in preparation for submission to IEEE/RSJ IROS.",
+      "tags": ["IROS", "Robotics", "In Preparation"]
+    }
+  ]
 }
