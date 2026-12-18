@@ -20,6 +20,22 @@
       "tags": ["Blue Origin", "GNC"]
     },
     {
+      "date": "Spring 2026",
+      "status": "complete",
+      "statusLabel": "Presentation",
+      "title": "CACI Visit · Plane Route Optimization",
+      "description": "Presented the plane route optimization and scheduling project during the CACI visit.",
+      "tags": ["CACI", "Route Optimization", "Presentation"]
+    },
+    {
+      "date": "Jan 2026",
+      "status": "complete",
+      "statusLabel": "Leadership",
+      "title": "VPCD · CS Kickstart",
+      "description": "Served as VPCD for CS Kickstart starting January 2026.",
+      "tags": ["CS Kickstart", "VPCD", "Leadership"]
+    },
+    {
       "date": "2025 · Trustworthy Engineered Autonomy Lab",
       "status": "ongoing",
       "statusLabel": "Multi-Agent autonomous systems",

@@ -4,10 +4,10 @@
   "panels": [
     {
       "tag": "Category 01",
-      "title": "Labs",
-      "description": "Research experiments, independent investigations, and prototype systems. The workshop where hypotheses become hardware — or at least working code.",
-      "cta": "→ Explore Labs",
-      "href": "missions/labs.html"
+      "title": "Projects",
+      "description": "Robotics perception pipelines, sensor dashboards, machine learning builds, and engineering prototypes.",
+      "cta": "→ Explore Projects",
+      "href": "missions/projects.html"
     },
     {
       "tag": "Category 02",

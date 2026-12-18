@@ -1,0 +1,23 @@
+{
+  "backHref": "missions/projects.html",
+  "backLabel": "← Back to Projects",
+  "title": "KNN Plane Scheduling System",
+  "status": "complete",
+  "statusLabel": "Complete",
+  "tags": ["Python", "KNN", "Classification", "Route Planning"],
+  "intro": "Team Tech Design Team project: a flight-scheduling and route-planning system powered by K-Nearest Neighbors classification of takeoff vs. no-takeoff conditions.",
+  "sections": [
+    {
+      "heading": "Problem & Approach",
+      "body": "Evaluated environmental and operational features to classify whether a plane can safely take off or must be held/rerouted, feeding those predictions into route planning."
+    },
+    {
+      "heading": "Implementation Highlights",
+      "bullets": [
+        "Trained and tuned a K-Nearest Neighbors classifier on takeoff vs. no-takeoff conditions.",
+        "Integrated classification outputs into the flight scheduling and route optimization workflow.",
+        "Presented as part of the Team Tech Design Team and CACI project showcase."
+      ]
+    }
+  ]
+}

@@ -8,7 +8,9 @@
       "statusLabel": "Winner - Top 10 overall",
       "description": "Learing/research tool to map disease genes to affected neurons and simulate how damage spreads through the fly brain, making neural circuits easier to research, visualize, and learn.",
       "tags": ["Python", "numpy", "pandas", "NeuroLib"],
-      "devpost": ""
+      "devpost": "https://devpost.com/software/neurosim-lcbzrj",
+      "image": "",
+      "imageAlt": "AI GatorHack 2026 — NeuroSim preview"
     },
     {
       "title": "WingHacks 2026— FinePrint",
@@ -16,7 +18,9 @@
       "statusLabel": "Complete",
       "description": "Spatial memory aid for early-stage dementia patients. Maps significant life locations to a personalized 3D globe — triggering audio prompts via geofence proximity.",
       "tags": ["React", "Three.js", "Node.js", "Geolocation API"],
-      "devpost": ""
+      "devpost": "https://devpost.com/software/fineprint-btnm7p",
+      "image": "",
+      "imageAlt": "WingHacks 2026 — FinePrint preview"
     },
     {
       "title": "Winghacks 2025 — Gator Gaurdian",
@@ -24,7 +28,9 @@
       "statusLabel": "Complete",
       "description": "Anomaly detection system for smart power grids. ML model trained on historical load data to flag equipment failures before they cascade into outages.",
       "tags": ["Python", "scikit-learn", "FastAPI", "Time-Series"],
-      "devpost": ""
+      "devpost": "https://devpost.com/software/safegear",
+      "image": "",
+      "imageAlt": "Winghacks 2025 — Gator Gaurdian preview"
     },
     {
       "title": "Swamphacks 2024—Duckie AI Venture",
@@ -32,7 +38,9 @@
       "statusLabel": "Complete",
       "description": "Anomaly detection system for smart power grids. ML model trained on historical load data to flag equipment failures before they cascade into outages.",
       "tags": ["Python", "scikit-learn", "FastAPI", "Time-Series"],
-      "devpost": ""
+      "devpost": "https://devpost.com/software/duckie-aiventure",
+      "image": "",
+      "imageAlt": "Swamphacks 2024 — Duckie AI Venture preview"
     }
   ]
 }

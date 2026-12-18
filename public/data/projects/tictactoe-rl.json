@@ -1,0 +1,23 @@
+{
+  "backHref": "missions/projects.html",
+  "backLabel": "← Back to Projects",
+  "title": "Tic-Tac-Toe RL",
+  "status": "complete",
+  "statusLabel": "Complete",
+  "tags": ["Python", "Reinforcement Learning", "Q-Learning"],
+  "intro": "Reinforcement learning project training an agent to master Tic-Tac-Toe through self-play and value iteration.",
+  "sections": [
+    {
+      "heading": "Overview",
+      "body": "Placeholder for training setup, exploration vs. exploitation schedule (epsilon-greedy), and evaluation against random and minimax baselines."
+    },
+    {
+      "heading": "Takeaways",
+      "bullets": [
+        "Implemented state encoding, reward shaping, and tabular Q-value updates.",
+        "Measured convergence speed and win/draw rates across training episodes.",
+        "Placeholder for policy visualizations or code repository link."
+      ]
+    }
+  ]
+}

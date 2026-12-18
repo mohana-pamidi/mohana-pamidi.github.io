@@ -112,7 +112,8 @@ export async function startSky(canvas, url = `${import.meta.env.BASE_URL}sky.jso
   scene.add(new THREE.Points(geometry, material));
 
   // Drag to look around (listeners on window so the text overlay doesn't block them)
-  let yaw = 0, pitch = 0, dragging = false, lastX = 0, lastY = 0;
+  // Start tilted up by half the vertical FOV so the alt=0 horizon sits at the bottom of the screen
+  let yaw = 0, pitch = deg(camera.fov / 2), dragging = false, lastX = 0, lastY = 0;
   window.addEventListener("pointerdown", (e) => {
     dragging = true;
     lastX = e.clientX;

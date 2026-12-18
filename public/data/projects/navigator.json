@@ -1,0 +1,23 @@
+{
+  "backHref": "missions/projects.html",
+  "backLabel": "← Back to Projects",
+  "title": "NaviGator — LiDAR & Perception Pipeline",
+  "status": "ongoing",
+  "statusLabel": "Ongoing",
+  "tags": ["LiDAR", "Perception", "ROS", "C++", "Python"],
+  "intro": "Autonomous surface vehicle perception work at the Machine Intelligence Lab (MIL) — converting raw 3D LiDAR point clouds into actionable marine obstacle tracks.",
+  "sections": [
+    {
+      "heading": "Overview",
+      "body": "Placeholder for NaviGator perception objectives, marine environment challenges (water reflections, wave pitch/roll, buoys), and integration with the autonomy stack."
+    },
+    {
+      "heading": "Pipeline & Architecture",
+      "bullets": [
+        "Point cloud filtering, ground/water-plane removal, and clustering for surface obstacles.",
+        "Sensor fusion and spatial transformation into the vessel navigation frame.",
+        "Placeholder for benchmarks, ROS nodes, and field-testing results."
+      ]
+    }
+  ]
+}

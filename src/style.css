@@ -1,10 +1,11 @@
 @import url("https://fonts.google.com/specimen/Share+Tech+Mono?preview.script=Latn");
 :root {
   --font-display: "Silkscreen", Georgia, serif;
+  --font-mono: "Share Tech Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --bg: #000000;
   --fg: #eaf2ff;
   --muted: #8d99b8;
-  --sidebar-width: 200px;
+  --sidebar-width: 245px;
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -23,7 +24,7 @@ html, body {
 body {
   background: var(--bg);
   color: var(--fg);
-  font-family: var(--font-body);
+  font-family: var(--font-mono);
 }
 
 /* Only the index page is a single full-screen view */
@@ -40,38 +41,97 @@ body.index {
   z-index: 0;
 }
 
-/* Sidebar navigation */
+/* Sidebar navigation (Neovim directory tree) */
 .sidebar {
   position: fixed;
   top: 0;
   left: 0;
   bottom: 0;
   width: var(--sidebar-width);
-  padding: 2.5rem 1.5rem;
+  padding: 1.5rem 0 0;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  background: rgba(7, 16, 44, 0.72);
-  border-right: 1px solid rgba(110, 48, 217, 0.16);
+  background: rgba(5, 9, 24, 0.72);
+  border-right: 1px solid rgba(96, 165, 255, 0.2);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  font-family: var(--font-mono);
   z-index: 2;
 }
 
-.sidebar a {
-  font-family: var(--font-display);
-  font-size: 0.85rem;
-  letter-spacing: 0.05em;
-  color: var(--muted);
-  text-decoration: none;
-  transition: color 0.2s, text-shadow 0.2s;
+.nvim-header {
+  padding: 0 1rem 0.75rem;
+  border-bottom: 1px solid rgba(96, 165, 255, 0.14);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: #7cc0ff;
+  user-select: none;
 }
 
+.nvim-tree {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.65rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.nvim-row {
+  display: flex;
+  align-items: center;
+  padding: 0.24rem 0.85rem;
+  border-left: 2px solid transparent;
+  white-space: pre;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.nvim-row:hover {
+  background: rgba(56, 118, 255, 0.1);
+}
+
+.nvim-row.is-active {
+  background: rgba(56, 118, 255, 0.2);
+  border-left-color: #60a5fa;
+}
+
+.nvim-guide {
+  color: rgba(96, 165, 255, 0.35);
+  user-select: none;
+}
+
+.nvim-glyph {
+  color: #60a5fa;
+  user-select: none;
+}
+
+.nvim-row:not(.is-dir) .nvim-glyph {
+  color: rgba(141, 153, 184, 0.55);
+}
+
+.sidebar a {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  text-decoration: none;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.15s;
+}
+
+.nvim-row.is-dir a {
+  color: #9ed0ff;
+}
 
 .sidebar a:hover,
-.sidebar a.active {
-  color: #9ed0ff;
-  text-shadow: 0 0 12px rgba(96, 165, 255, 0.45);
+.sidebar a.active,
+.nvim-row.is-active a {
+  color: var(--fg);
 }
 
 /* WASD flash animation */
@@ -81,46 +141,35 @@ body.index {
   100% { background: transparent; box-shadow: none; }
 }
 
-.sidebar a.wasd-flash,
-.sub-nav a.wasd-flash {
+.nvim-row.wasd-flash,
+.sidebar a.wasd-flash {
   animation: wasd-ping 0.6s ease-out forwards;
-  border-radius: 4px;
 }
 
-/* WASD hint */
-.wasd-hint {
-  margin-top: auto;
-  padding-top: 1rem;
-  font-family: var(--font-display);
-  font-size: 0.6rem;
-  letter-spacing: 0.08em;
-  color: rgba(141, 153, 184, 0.45);
-  line-height: 1.6;
+/* Neovim lualine-style bottom statusline */
+.nvim-statusline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.45rem 0.85rem;
+  background: rgba(8, 16, 40, 0.85);
+  border-top: 1px solid rgba(96, 165, 255, 0.18);
+  font-size: 0.7rem;
   user-select: none;
 }
 
-/* Sub-navigation (missions sub-pages) */
-.sub-nav {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  margin-top: 0.1rem;
-  padding-left: 0.75rem;
-  border-left: 1px solid rgba(96, 165, 255, 0.22);
+.nvim-mode {
+  padding: 0.12rem 0.45rem;
+  background: #2563eb;
+  color: #eaf2ff;
+  border-radius: 2px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
 }
 
-.sub-nav a {
-  font-family: var(--font-display);
-  font-size: 0.68rem;
+.nvim-hint {
+  color: rgba(141, 153, 184, 0.75);
   letter-spacing: 0.04em;
-  color: var(--muted);
-  opacity: 0.8;
-}
-
-.sub-nav a:hover,
-.sub-nav a.active {
-  color: #9ed0ff;
-  opacity: 1;
 }
 
 /* ── Missions bento grid ───────────────────────────────────────────────────── */
@@ -272,6 +321,39 @@ body.index {
   transform: translateY(-2px);
 }
 
+.entry-media {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  overflow: hidden;
+  background: rgba(5, 10, 28, 0.75);
+  border: 1px solid rgba(96, 165, 255, 0.18);
+}
+
+.entry-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.entry-media-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-style: dashed;
+  border-color: rgba(96, 165, 255, 0.28);
+  background: radial-gradient(circle at center, rgba(35, 95, 215, 0.14), rgba(5, 10, 28, 0.75));
+}
+
+.entry-media-placeholder span {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(141, 153, 184, 0.75);
+}
+
 .entry-card h3 {
   margin: 0;
   font-family: var(--font-display);
@@ -290,14 +372,16 @@ body.index {
 }
 
 .entry-card .tags,
-.timeline-card .tags {
+.timeline-card .tags,
+.detail-meta .tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
 }
 
 .entry-card .tag,
-.timeline-card .tag {
+.timeline-card .tag,
+.detail-meta .tag {
   font-size: 0.6rem;
   font-family: var(--font-display);
   letter-spacing: 0.06em;
@@ -306,6 +390,90 @@ body.index {
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 3px;
   padding: 0.15em 0.5em;
+}
+
+/* ── Minimalist list (Case Studies) ───────────────────────────────────────── */
+.minimal-list {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  border-top: 1px solid rgba(96, 165, 255, 0.18);
+}
+
+.minimal-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(96, 165, 255, 0.18);
+}
+
+.minimal-title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+  color: var(--fg);
+}
+
+.minimal-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.minimal-link:hover {
+  color: #9ed0ff;
+}
+
+/* ── Project detail pages ─────────────────────────────────────────────────── */
+.back-link {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: rgba(120, 185, 255, 0.9);
+  text-decoration: none;
+}
+
+.back-link:hover {
+  color: var(--fg);
+}
+
+.detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0 0 1.25rem;
+}
+
+.detail-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.detail-section {
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(96, 165, 255, 0.16);
+}
+
+.detail-section h2 {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--fg);
+}
+
+.detail-bullets {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 0.88rem;
 }
 
 .status-badge {
@@ -506,25 +674,37 @@ body.index main {
   height: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: flex-start;
-  padding: 0 8vw 0 calc(var(--sidebar-width) + 8vw);
+  padding: 5rem 8vw 4rem calc(var(--sidebar-width) + 8vw);
   pointer-events: none; /* lets drag-to-look work over the text */
 }
 
 body.index h1 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(3rem, 11vw, 8rem);
+  font-size: clamp(1.75rem, 5vw, 3.75rem);
   font-weight: 400;
   letter-spacing: 0.02em;
-  line-height: 1;
+  line-height: 1.25;
+  color: var(--fg);
 }
 
 body.index .tagline {
-  margin: 1.25rem 0 0;
-  color: var(--muted);
-  font-size: clamp(1rem, 2vw, 1.25rem);
+  margin: 1.5rem 0 0;
+  font-family: var(--font-display);
+  color: var(--fg);
+  font-size: clamp(0.8rem, 1.4vw, 0.95rem);
+  letter-spacing: 0.06em;
+  line-height: 1.6;
+}
+
+body.index .index-description {
+  margin: 1.4rem 0 0;
+  max-width: 520px;
+  color: var(--fg);
+  font-size: clamp(0.85rem, 1.25vw, 0.98rem);
+  line-height: 2;
 }
 
 /* Content pages (missions, publications) */
@@ -597,31 +777,42 @@ body.index .tagline {
     bottom: auto;
     width: auto;
     flex-direction: row;
-    justify-content: center;
-    gap: 1.25rem;
-    padding: 1rem;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 0.25rem;
+    padding: 0.6rem 0.75rem;
     border-right: none;
-    border-bottom: 1px solid rgba(96, 165, 255, 0.16);
+    border-bottom: 1px solid rgba(96, 165, 255, 0.2);
+  }
+
+  .nvim-header,
+  .nvim-statusline,
+  .nvim-guide {
+    display: none;
+  }
+
+  .nvim-tree {
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 0;
+    gap: 0.25rem;
+    overflow: visible;
+  }
+
+  .nvim-row {
+    padding: 0.25rem 0.5rem;
+    border-left: none;
+    border-radius: 4px;
   }
 
   body.index main {
-    padding-top: 4rem;
+    padding-top: 5.5rem;
     padding-left: 8vw;
   }
 
   .content {
     margin-left: 0;
-    padding-top: 5rem;
+    padding-top: 5.5rem;
     padding-left: 8vw;
   }
-
-  .sidebar a {
-  padding: 0.4rem 0.9rem;
-  border-radius: 999px;
-}
-
-.sidebar a:hover,
-.sidebar a.active {
-  background: rgba(96, 165, 255, 0.16);
-}
 }

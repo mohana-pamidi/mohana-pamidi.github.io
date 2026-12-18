@@ -31,8 +31,13 @@ function renderStatusBadge(status, label) {
 function renderIndex(root, data) {
   const frag = document.createDocumentFragment();
   if (data.title) frag.appendChild(el("h1", null, data.title));
-  if (data.subtitle !== undefined) {
+  if (data.subtitle) {
     frag.appendChild(el("p", data.subtitleClass || "tagline", data.subtitle));
+  }
+  if (data.description) {
+    const desc = el("p", "index-description");
+    appendMultilineText(desc, data.description);
+    frag.appendChild(desc);
   }
   root.replaceChildren(frag);
 }
@@ -53,26 +58,102 @@ function renderPanels(panels) {
   return grid;
 }
 
-function renderEntries(entries) {
+function renderEntryMedia(entry) {
+  if (entry.image === undefined) return null;
+
+  if (entry.image) {
+    const wrap = el("div", "entry-media");
+    const img = el("img");
+    img.src = /^https?:\/\//i.test(entry.image)
+      ? entry.image
+      : `${import.meta.env.BASE_URL}${entry.image.replace(/^\/+/, "")}`;
+    img.alt = entry.imageAlt || entry.title || "Project image";
+    img.loading = "lazy";
+    wrap.appendChild(img);
+    return wrap;
+  }
+
+  const placeholder = el("div", "entry-media entry-media-placeholder");
+  placeholder.appendChild(el("span", null, "Image Placeholder"));
+  return placeholder;
+}
+
+function renderLink(href, label, external = false) {
+  const link = el("a", "cta", label);
+  link.href = external
+    ? href
+    : `${import.meta.env.BASE_URL}${href.replace(/^\/+/, "")}`;
+  if (external) {
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+  }
+  return link;
+}
+
+function renderEntries(entries, layout) {
+  if (layout === "minimal") {
+    const list = el("ul", "minimal-list");
+    for (const entry of entries) {
+      const row = el("li", "minimal-row");
+      const titleWrap = el("span", "minimal-title");
+      if (entry.href) {
+        const a = el("a", "minimal-link", entry.title);
+        a.href = `${import.meta.env.BASE_URL}${entry.href.replace(/^\/+/, "")}`;
+        titleWrap.appendChild(a);
+      } else {
+        titleWrap.textContent = entry.title;
+      }
+      row.appendChild(titleWrap);
+
+      const badge = renderStatusBadge(entry.status, entry.statusLabel);
+      if (badge) row.appendChild(badge);
+      list.appendChild(row);
+    }
+    return list;
+  }
+
   const grid = el("div", "entry-grid");
   for (const entry of entries) {
     const card = el("div", "entry-card");
+    const media = renderEntryMedia(entry);
+    if (media) card.appendChild(media);
     card.appendChild(el("h3", null, entry.title));
     const badge = renderStatusBadge(entry.status, entry.statusLabel);
     if (badge) card.appendChild(badge);
     if (entry.description) card.appendChild(el("p", null, entry.description));
     const tags = renderTags(entry.tags);
     if (tags) card.appendChild(tags);
+    if (entry.href) {
+      card.appendChild(renderLink(entry.href, entry.cta || "→ Open Project"));
+    }
     if (entry.devpost && /^https?:\/\//i.test(entry.devpost)) {
-      const link = el("a", "cta", "→ Devpost");
-      link.href = entry.devpost;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      card.appendChild(link);
+      card.appendChild(renderLink(entry.devpost, "→ Devpost", true));
     }
     grid.appendChild(card);
   }
   return grid;
+}
+
+function renderDetailSections(sections) {
+  const wrap = el("div", "detail-sections");
+  for (const sec of sections) {
+    const block = el("section", "detail-section");
+    if (sec.heading) block.appendChild(el("h2", null, sec.heading));
+    if (sec.body) {
+      const p = el("p");
+      appendMultilineText(p, sec.body);
+      block.appendChild(p);
+    }
+    if (sec.bullets?.length) {
+      const ul = el("ul", "detail-bullets");
+      for (const b of sec.bullets) {
+        ul.appendChild(el("li", null, b));
+      }
+      block.appendChild(ul);
+    }
+    wrap.appendChild(block);
+  }
+  return wrap;
 }
 
 function renderTimeline(data) {
@@ -122,7 +203,22 @@ function renderTimeline(data) {
 
 function renderContentPage(root, data) {
   const frag = document.createDocumentFragment();
+  if (data.backHref) {
+    const back = renderLink(data.backHref, data.backLabel || "← Back");
+    back.className = "back-link";
+    frag.appendChild(back);
+  }
+
   if (data.title) frag.appendChild(el("h1", null, data.title));
+
+  if (data.statusLabel || data.tags?.length) {
+    const meta = el("div", "detail-meta");
+    const badge = renderStatusBadge(data.status, data.statusLabel);
+    if (badge) meta.appendChild(badge);
+    const tags = renderTags(data.tags);
+    if (tags) meta.appendChild(tags);
+    frag.appendChild(meta);
+  }
 
   if (data.intro) {
     const p = el("p");
@@ -131,7 +227,8 @@ function renderContentPage(root, data) {
   }
 
   if (data.panels?.length) frag.appendChild(renderPanels(data.panels));
-  if (data.entries?.length) frag.appendChild(renderEntries(data.entries));
+  if (data.entries?.length) frag.appendChild(renderEntries(data.entries, data.layout));
+  if (data.sections?.length) frag.appendChild(renderDetailSections(data.sections));
   if (data.events?.length) frag.appendChild(renderTimeline(data));
 
   root.replaceChildren(frag);

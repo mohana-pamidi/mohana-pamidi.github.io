@@ -1,0 +1,23 @@
+{
+  "backHref": "missions/projects.html",
+  "backLabel": "← Back to Projects",
+  "title": "SubjuGator — Sensor Monitoring Dashboard",
+  "status": "ongoing",
+  "statusLabel": "Ongoing",
+  "tags": ["Telemetry", "Dashboard", "Sensors", "Python", "ROS"],
+  "intro": "Real-time sensor monitoring and diagnostics dashboard for the SubjuGator autonomous underwater vehicle at the Machine Intelligence Lab (MIL).",
+  "sections": [
+    {
+      "heading": "Overview",
+      "body": "Placeholder for SubjuGator telemetry requirements — giving operators immediate visibility into IMU, DVL, depth, pressure, and thruster health during pool and competition runs."
+    },
+    {
+      "heading": "Key Features",
+      "bullets": [
+        "Live ROS topic subscription and health-status indicators per subsystem.",
+        "Alerting and anomaly highlighting for sensor dropouts or calibration drift.",
+        "Placeholder for UI screenshots, stack details, and test outcomes."
+      ]
+    }
+  ]
+}

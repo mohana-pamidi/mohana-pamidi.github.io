@@ -1,0 +1,15 @@
+{
+  "backHref": "missions/projects.html",
+  "backLabel": "← Back to Projects",
+  "title": "Magic Wand",
+  "status": "ongoing",
+  "statusLabel": "Placeholder",
+  "tags": ["Hardware", "Embedded", "Placeholder"],
+  "intro": "Placeholder page for the Magic Wand project.",
+  "sections": [
+    {
+      "heading": "Overview",
+      "body": "Placeholder for project goals, hardware/IMU setup, gesture classification, and interactive output."
+    }
+  ]
+}

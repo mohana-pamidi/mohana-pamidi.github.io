@@ -1,0 +1,51 @@
+{
+  "title": "Projects",
+  "intro": "Robotics perception pipelines, telemetry dashboards, machine learning systems, and independent engineering builds.",
+  "entries": [
+    {
+      "title": "NaviGator — LiDAR & Perception Pipeline",
+      "status": "ongoing",
+      "statusLabel": "Ongoing",
+      "description": "LiDAR and perception pipeline for the NaviGator autonomous surface vehicle (MIL), processing point clouds for obstacle detection and marine navigation.",
+      "tags": ["LiDAR", "Perception", "ROS", "C++", "Python"],
+      "href": "missions/projects/navigator.html",
+      "cta": "→ Open Project"
+    },
+    {
+      "title": "SubjuGator — Sensor Monitoring Dashboard",
+      "status": "ongoing",
+      "statusLabel": "Ongoing",
+      "description": "Sensor monitoring dashboard for the SubjuGator autonomous underwater vehicle (MIL), surfacing real-time telemetry, sensor health, and diagnostics.",
+      "tags": ["Telemetry", "Dashboard", "Sensors", "Python", "ROS"],
+      "href": "missions/projects/subjugator.html",
+      "cta": "→ Open Project"
+    },
+    {
+      "title": "KNN Plane Scheduling System",
+      "status": "complete",
+      "statusLabel": "Complete",
+      "description": "Team Tech Design Team project: plane scheduling system using K-Nearest Neighbors classification of takeoff vs. no-takeoff conditions to plan flight routes.",
+      "tags": ["Python", "KNN", "Classification", "Route Planning"],
+      "href": "missions/projects/knn-planes.html",
+      "cta": "→ Open Project"
+    },
+    {
+      "title": "Tic-Tac-Toe RL",
+      "status": "complete",
+      "statusLabel": "Complete",
+      "description": "Reinforcement learning agent trained via self-play on Tic-Tac-Toe, exploring state-action value estimation, reward shaping, and policy convergence.",
+      "tags": ["Python", "Reinforcement Learning", "Q-Learning"],
+      "href": "missions/projects/tictactoe-rl.html",
+      "cta": "→ Open Project"
+    },
+    {
+      "title": "Magic Wand",
+      "status": "ongoing",
+      "statusLabel": "Placeholder",
+      "description": "Placeholder description for the Magic Wand project — ready for hardware, firmware, and gesture-pipeline details.",
+      "tags": ["Hardware", "Embedded", "Placeholder"],
+      "href": "missions/projects/magic-wand.html",
+      "cta": "→ Open Project"
+    }
+  ]
+}
