@@ -1,0 +1,29 @@
+{
+  "title": "Contact",
+  "intro": "Reach out via email or LinkedIn, or view my resume below.",
+  "links": [
+    {
+      "label": "Email",
+      "value": "mohana.pamidi24@gmail.com",
+      "href": "mailto:mohana.pamidi24@gmail.com",
+      "status": "ongoing",
+      "statusLabel": ""
+    },
+    {
+      "label": "LinkedIn",
+      "value": "linkedin.com/in/mohana-pamidi",
+      "href": "https://www.linkedin.com/in/mohana-pamidi",
+      "external": true,
+      "status": "ongoing",
+      "statusLabel": ""
+    },
+    {
+      "label": "Resume",
+      "value": "resume.pdf",
+      "href": "resume.pdf",
+      "external": true,
+      "status": "ongoing",
+      "statusLabel": ""
+    }
+  ]
+}

@@ -4,10 +4,10 @@
   "range": "Present — 2024",
   "events": [
     {
-      "date": "Spring 2027",
+      "date": "Jan 2027",
       "status": "ongoing",
       "statusLabel": "Upcoming",
-      "title": "Controls Engineer · SpaceX",
+      "title": "Controls Engineer Intern · SpaceX",
       "description": "Starship Launch Hardware-Robotics/Vision/SCADA",
       "tags": ["SpaceX", "Controls Engineer"]
     },
@@ -20,7 +20,7 @@
       "tags": ["Blue Origin", "GNC"]
     },
     {
-      "date": "Spring 2026",
+      "date": "Apr 2026",
       "status": "complete",
       "statusLabel": "Presentation",
       "title": "CACI Visit · Plane Route Optimization",
@@ -36,19 +36,19 @@
       "tags": ["CS Kickstart", "VPCD", "Leadership"]
     },
     {
-      "date": "2025 · Trustworthy Engineered Autonomy Lab",
+      "date": "Aug 2025",
       "status": "ongoing",
       "statusLabel": "Multi-Agent autonomous systems",
-      "title": "Placeholder Milestone",
-      "description": "Joined autononmous defensive Manuevering for F1TENTH Racing project",
+      "title": "Started Research with Trustworthy Engineered Autonomy Lab ",
+      "description": "Lab onboarding for defensive Manuevering project for f1TENTH Racing.",
       "tags": ["Robotics", "f1TENTH", "Autonomous Defensive Manuvering" ]
     },
     {
-      "date": "Fall 2024",
+      "date": "Aug 2024",
       "status": "complete",
       "statusLabel": "Milestone",
       "title": "University of Florida · Machine Intelligence Lab (MIL)",
-      "description": "Started Computer Engineering at UF and joined the Machine Intelligence Lab (MIL). Placeholder for early projects, coursework, and research onboarding.",
+      "description": "Started Computer Engineering at UF and joined the Machine Intelligence Lab (MIL).",
       "tags": ["UF", "MIL", "CpE"]
     }
   ]

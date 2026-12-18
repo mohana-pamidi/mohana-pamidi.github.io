@@ -33,6 +33,7 @@ const NAV_TREE = [
   },
   { label: "publications.html", path: "/publications.html", type: "file" },
   { label: "journey.html", path: "/journey.html", type: "file" },
+  { label: "contact.html", path: "/contact.html", type: "file" },
 ];
 
 function flattenPaths(nodes) {

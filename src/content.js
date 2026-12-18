@@ -95,6 +95,7 @@ function renderEntries(entries, layout) {
     const list = el("ul", "minimal-list");
     for (const entry of entries) {
       const row = el("li", "minimal-row");
+      const main = el("div", "minimal-main");
       const titleWrap = el("span", "minimal-title");
       if (entry.href) {
         const a = el("a", "minimal-link", entry.title);
@@ -103,7 +104,13 @@ function renderEntries(entries, layout) {
       } else {
         titleWrap.textContent = entry.title;
       }
-      row.appendChild(titleWrap);
+      main.appendChild(titleWrap);
+
+      if (entry.description) {
+        main.appendChild(el("p", "minimal-desc", entry.description));
+      }
+
+      row.appendChild(main);
 
       const badge = renderStatusBadge(entry.status, entry.statusLabel);
       if (badge) row.appendChild(badge);
@@ -201,6 +208,39 @@ function renderTimeline(data) {
   return frag;
 }
 
+function renderContactLinks(links) {
+  const list = el("ul", "minimal-list contact-list");
+  for (const item of links) {
+    const row = el("li", "minimal-row");
+    const main = el("div", "minimal-main");
+    if (item.label) {
+      main.appendChild(el("span", "contact-label", item.label));
+    }
+
+    if (item.href) {
+      const isDirect = /^(https?:|mailto:|tel:)/i.test(item.href);
+      const a = el("a", "minimal-title minimal-link", item.value || item.href);
+      a.href = isDirect
+        ? item.href
+        : `${import.meta.env.BASE_URL}${item.href.replace(/^\/+/, "")}`;
+      if (item.external || /^https?:/i.test(item.href)) {
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+      }
+      main.appendChild(a);
+    } else if (item.value) {
+      main.appendChild(el("span", "minimal-title", item.value));
+    }
+
+    row.appendChild(main);
+
+    const badge = renderStatusBadge(item.status, item.statusLabel);
+    if (badge) row.appendChild(badge);
+    list.appendChild(row);
+  }
+  return list;
+}
+
 function renderContentPage(root, data) {
   const frag = document.createDocumentFragment();
   if (data.backHref) {
@@ -228,6 +268,7 @@ function renderContentPage(root, data) {
 
   if (data.panels?.length) frag.appendChild(renderPanels(data.panels));
   if (data.entries?.length) frag.appendChild(renderEntries(data.entries, data.layout));
+  if (data.links?.length) frag.appendChild(renderContactLinks(data.links));
   if (data.sections?.length) frag.appendChild(renderDetailSections(data.sections));
   if (data.events?.length) frag.appendChild(renderTimeline(data));
 

@@ -3,6 +3,15 @@
   "intro": "Robotics perception pipelines, telemetry dashboards, machine learning systems, and independent engineering builds.",
   "entries": [
     {
+      "title": "Multi-Agent Sim — Unity-based sim",
+      "status": "ongoing",
+      "statusLabel": "Ongoing",
+      "description": "shared simulator for RobotX competition.",
+      "tags": ["Unity", "ROS", "C++", "Python"],
+      "href": "missions/projects/unity-sim.html",
+      "cta": "→ Open Project"
+    },
+    {
       "title": "NaviGator — LiDAR & Perception Pipeline",
       "status": "ongoing",
       "statusLabel": "Ongoing",
@@ -12,10 +21,10 @@
       "cta": "→ Open Project"
     },
     {
-      "title": "SubjuGator — Sensor Monitoring Dashboard",
+      "title": "SubjuGator — Reinforcement Learning/Sensor Monitoring",
       "status": "ongoing",
       "statusLabel": "Ongoing",
-      "description": "Sensor monitoring dashboard for the SubjuGator autonomous underwater vehicle (MIL), surfacing real-time telemetry, sensor health, and diagnostics.",
+      "description": "Simple Reinfocment learning policy for point-to-point navigation. Sensor Health Monitoring and filtering for realiable sensor data.",
       "tags": ["Telemetry", "Dashboard", "Sensors", "Python", "ROS"],
       "href": "missions/projects/subjugator.html",
       "cta": "→ Open Project"
@@ -40,8 +49,8 @@
     },
     {
       "title": "Magic Wand",
-      "status": "ongoing",
-      "statusLabel": "Placeholder",
+      "status": "complete",
+      "statusLabel": "Complete",
       "description": "Placeholder description for the Magic Wand project — ready for hardware, firmware, and gesture-pipeline details.",
       "tags": ["Hardware", "Embedded", "Placeholder"],
       "href": "missions/projects/magic-wand.html",

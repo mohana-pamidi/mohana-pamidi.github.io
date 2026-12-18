@@ -9,6 +9,7 @@ export default defineConfig({
         missions: resolve(import.meta.dirname, "missions.html"),
         publications: resolve(import.meta.dirname, "publications.html"),
         journey: resolve(import.meta.dirname, "journey.html"),
+        contact: resolve(import.meta.dirname, "contact.html"),
         "missions/projects": resolve(import.meta.dirname, "missions/projects.html"),
         "missions/projects/navigator": resolve(import.meta.dirname, "missions/projects/navigator.html"),
         "missions/projects/subjugator": resolve(import.meta.dirname, "missions/projects/subjugator.html"),

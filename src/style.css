@@ -434,11 +434,33 @@ body.index {
   border-bottom: 1px solid rgba(96, 165, 255, 0.18);
 }
 
+.minimal-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
 .minimal-title {
   font-family: var(--font-display);
   font-size: 0.95rem;
   letter-spacing: 0.03em;
   color: var(--fg);
+}
+
+.minimal-desc {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.contact-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(120, 185, 255, 0.9);
 }
 
 .minimal-link {
@@ -944,7 +966,8 @@ body.index .index-description {
 :root[data-theme="light"] .entry-card .cta,
 :root[data-theme="light"] .back-link,
 :root[data-theme="light"] .timeline-date,
-:root[data-theme="light"] .timeline-header {
+:root[data-theme="light"] .timeline-header,
+:root[data-theme="light"] .contact-label {
   color: #000000;
 }
 
