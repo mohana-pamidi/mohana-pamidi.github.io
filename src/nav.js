@@ -1,3 +1,11 @@
+import {
+  applyTheme,
+  cycleThemePreference,
+  formatThemeLabel,
+  getThemePreference,
+  resolveTheme,
+} from "./theme.js";
+
 // Directory tree definition used for both the Neovim sidebar and WASD navigation.
 const NAV_TREE = [
   { label: "index.html", path: "/", type: "file" },
@@ -129,14 +137,24 @@ export function initNavigation() {
     const mode = document.createElement("span");
     mode.className = "nvim-mode";
     mode.textContent = "NORMAL";
+
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "theme-toggle";
+    const pref = getThemePreference();
+    toggle.textContent = formatThemeLabel(pref, resolveTheme(pref));
+    toggle.addEventListener("click", () => cycleThemePreference());
+
     const hint = document.createElement("span");
     hint.className = "nvim-hint";
-    hint.textContent = "[w/s] nav";
+    hint.textContent = "[w/s]";
     statusline.appendChild(mode);
+    statusline.appendChild(toggle);
     statusline.appendChild(hint);
     frag.appendChild(statusline);
 
     nav.replaceChildren(frag);
+    applyTheme();
   }
 
   document.addEventListener("keydown", (e) => {

@@ -1,4 +1,4 @@
-@import url("https://fonts.google.com/specimen/Share+Tech+Mono?preview.script=Latn");
+@import url("https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Silkscreen:wght@400;700&display=swap");
 :root {
   --font-display: "Silkscreen", Georgia, serif;
   --font-mono: "Share Tech Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -10,6 +10,12 @@
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
   
+}
+
+:root[data-theme="light"] {
+  --bg: #fbfaf7;
+  --fg: #000000;
+  --muted: #000000;
 }
 
 *, *::before, *::after {
@@ -25,6 +31,7 @@ body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-mono);
+  transition: background-color 0.25s, color 0.25s;
 }
 
 /* Only the index page is a single full-screen view */
@@ -170,6 +177,24 @@ body.index {
 .nvim-hint {
   color: rgba(141, 153, 184, 0.75);
   letter-spacing: 0.04em;
+}
+
+.theme-toggle {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  padding: 0.1rem 0.4rem;
+  border-radius: 3px;
+  background: transparent;
+  border: 1px solid rgba(96, 165, 255, 0.35);
+  color: #9ed0ff;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.theme-toggle:hover {
+  background: rgba(56, 118, 255, 0.18);
+  border-color: rgba(96, 165, 255, 0.65);
 }
 
 /* ── Missions bento grid ───────────────────────────────────────────────────── */
@@ -786,9 +811,17 @@ body.index .index-description {
   }
 
   .nvim-header,
-  .nvim-statusline,
+  .nvim-mode,
+  .nvim-hint,
   .nvim-guide {
     display: none;
+  }
+
+  .nvim-statusline {
+    background: transparent;
+    border-top: none;
+    padding: 0;
+    margin-left: auto;
   }
 
   .nvim-tree {
@@ -815,4 +848,180 @@ body.index .index-description {
     padding-top: 5.5rem;
     padding-left: 8vw;
   }
+}
+
+/* ── Light mode (daytime) overrides ───────────────────────────────────────── */
+:root[data-theme="light"] .sidebar {
+  background: rgba(246, 243, 236, 0.86);
+  border-color: rgba(217, 119, 6, 0.22);
+}
+
+:root[data-theme="light"] .nvim-header {
+  border-bottom-color: rgba(0, 0, 0, 0.1);
+  color: #000000;
+}
+
+:root[data-theme="light"] .nvim-row:hover {
+  background: rgba(245, 158, 11, 0.12);
+}
+
+:root[data-theme="light"] .nvim-row.is-active {
+  background: rgba(245, 158, 11, 0.2);
+  border-left-color: #ea580c;
+}
+
+:root[data-theme="light"] .nvim-guide {
+  color: rgba(0, 0, 0, 0.3);
+}
+
+:root[data-theme="light"] .nvim-glyph {
+  color: #d97706;
+}
+
+:root[data-theme="light"] .nvim-row:not(.is-dir) .nvim-glyph {
+  color: rgba(0, 0, 0, 0.45);
+}
+
+:root[data-theme="light"] .nvim-row.is-dir a,
+:root[data-theme="light"] .sidebar a {
+  color: #000000;
+}
+
+:root[data-theme="light"] .nvim-statusline {
+  background: rgba(238, 234, 224, 0.92);
+  border-top-color: rgba(0, 0, 0, 0.12);
+}
+
+:root[data-theme="light"] .nvim-mode {
+  background: #ea580c;
+  color: #ffffff;
+}
+
+:root[data-theme="light"] .nvim-hint {
+  color: #000000;
+}
+
+:root[data-theme="light"] .theme-toggle {
+  border-color: rgba(0, 0, 0, 0.25);
+  color: #000000;
+}
+
+:root[data-theme="light"] .theme-toggle:hover {
+  background: rgba(245, 158, 11, 0.16);
+}
+
+:root[data-theme="light"] .mission-panel,
+:root[data-theme="light"] .entry-card,
+:root[data-theme="light"] .timeline-card {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: rgba(0, 0, 0, 0.14);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+:root[data-theme="light"] .mission-panel::before {
+  background: radial-gradient(ellipse at top left, rgba(251, 146, 60, 0.12) 0%, transparent 65%);
+}
+
+:root[data-theme="light"] .entry-card::before {
+  background: linear-gradient(90deg, transparent, rgba(234, 88, 12, 0.35), transparent);
+}
+
+:root[data-theme="light"] .mission-panel:hover,
+:root[data-theme="light"] .entry-card:hover,
+:root[data-theme="light"] .timeline-card:hover {
+  border-color: rgba(234, 88, 12, 0.45);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.1);
+}
+
+:root[data-theme="light"] .mission-panel .category-tag,
+:root[data-theme="light"] .timeline-range {
+  color: #000000;
+  background: rgba(251, 146, 60, 0.18);
+  border-color: rgba(234, 88, 12, 0.32);
+}
+
+:root[data-theme="light"] .mission-panel .cta,
+:root[data-theme="light"] .entry-card .cta,
+:root[data-theme="light"] .back-link,
+:root[data-theme="light"] .timeline-date,
+:root[data-theme="light"] .timeline-header {
+  color: #000000;
+}
+
+:root[data-theme="light"] .mission-panel .cta:hover,
+:root[data-theme="light"] .entry-card .cta:hover,
+:root[data-theme="light"] .back-link:hover,
+:root[data-theme="light"] .minimal-link:hover {
+  color: #c2410c;
+}
+
+:root[data-theme="light"] .entry-media {
+  background: rgba(245, 240, 232, 0.9);
+  border-color: rgba(0, 0, 0, 0.14);
+}
+
+:root[data-theme="light"] .entry-media-placeholder {
+  border-color: rgba(0, 0, 0, 0.25);
+  background: radial-gradient(circle at center, rgba(251, 146, 60, 0.14), rgba(245, 240, 232, 0.9));
+}
+
+:root[data-theme="light"] .entry-media-placeholder span,
+:root[data-theme="light"] .detail-bullets {
+  color: #000000;
+}
+
+:root[data-theme="light"] .entry-card .tag,
+:root[data-theme="light"] .timeline-card .tag,
+:root[data-theme="light"] .detail-meta .tag {
+  color: #000000;
+  background: rgba(0, 0, 0, 0.06);
+  border-color: rgba(0, 0, 0, 0.14);
+}
+
+:root[data-theme="light"] .status-badge.complete {
+  background: rgba(22, 163, 74, 0.14);
+  border-color: rgba(22, 163, 74, 0.4);
+  color: #000000;
+}
+
+:root[data-theme="light"] .status-badge.ongoing {
+  background: rgba(245, 158, 11, 0.18);
+  border-color: rgba(217, 119, 6, 0.45);
+  color: #000000;
+}
+
+:root[data-theme="light"] .status-badge.classified {
+  background: rgba(220, 38, 38, 0.12);
+  border-color: rgba(220, 38, 38, 0.38);
+  color: #000000;
+}
+
+:root[data-theme="light"] .minimal-list,
+:root[data-theme="light"] .minimal-row,
+:root[data-theme="light"] .detail-section {
+  border-color: rgba(0, 0, 0, 0.14);
+}
+
+:root[data-theme="light"] .timeline::before {
+  background: linear-gradient(
+    to bottom,
+    rgba(234, 88, 12, 0.65),
+    rgba(245, 158, 11, 0.35),
+    rgba(234, 88, 12, 0.55)
+  );
+}
+
+:root[data-theme="light"] .timeline-marker {
+  background: #fbfaf7;
+  border-color: #ea580c;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.45);
+}
+
+:root[data-theme="light"] .timeline-item.is-placeholder .timeline-marker {
+  border-color: rgba(0, 0, 0, 0.45);
+  box-shadow: none;
+}
+
+:root[data-theme="light"] .timeline-item.is-placeholder .timeline-card {
+  border-color: rgba(0, 0, 0, 0.25);
 }

@@ -1,6 +1,6 @@
 {
   "title": "Hackathons",
-  "intro": "Competitive builds and 24–48 hour engineering sprints. High-pressure environments that reward rapid iteration and creative problem-solving.",
+  "intro": "The 24-46 hour team-based sprints",
   "entries": [
     {
       "title": "AI GatorHack 2026 — NeuroSim",
@@ -9,37 +9,37 @@
       "description": "Learing/research tool to map disease genes to affected neurons and simulate how damage spreads through the fly brain, making neural circuits easier to research, visualize, and learn.",
       "tags": ["Python", "numpy", "pandas", "NeuroLib"],
       "devpost": "https://devpost.com/software/neurosim-lcbzrj",
-      "image": "",
+      "image": "images/hackathon_neurosim.png",
       "imageAlt": "AI GatorHack 2026 — NeuroSim preview"
     },
     {
       "title": "WingHacks 2026— FinePrint",
       "status": "complete",
       "statusLabel": "Complete",
-      "description": "Spatial memory aid for early-stage dementia patients. Maps significant life locations to a personalized 3D globe — triggering audio prompts via geofence proximity.",
-      "tags": ["React", "Three.js", "Node.js", "Geolocation API"],
+      "description": "Specialized, easy-to-use Chrome Extension to bridge the gap between complex legal documents and user understanding.",
+      "tags": ["React", "Flask", "Gemini API"],
       "devpost": "https://devpost.com/software/fineprint-btnm7p",
-      "image": "",
+      "image": "images/hackathon_fineprint.png",
       "imageAlt": "WingHacks 2026 — FinePrint preview"
     },
     {
       "title": "Winghacks 2025 — Gator Gaurdian",
       "status": "complete",
       "statusLabel": "Complete",
-      "description": "Anomaly detection system for smart power grids. ML model trained on historical load data to flag equipment failures before they cascade into outages.",
-      "tags": ["Python", "scikit-learn", "FastAPI", "Time-Series"],
+      "description": "Real-time safety detection system using a portable Jetson Nano computer, for saer working conditions.",
+      "tags": ["Jetson-nano", "YOLOv8"],
       "devpost": "https://devpost.com/software/safegear",
-      "image": "",
+      "image": "images/hackathon_gator_guardian.png",
       "imageAlt": "Winghacks 2025 — Gator Gaurdian preview"
     },
     {
       "title": "Swamphacks 2024—Duckie AI Venture",
       "status": "complete",
       "statusLabel": "Complete",
-      "description": "Anomaly detection system for smart power grids. ML model trained on historical load data to flag equipment failures before they cascade into outages.",
-      "tags": ["Python", "scikit-learn", "FastAPI", "Time-Series"],
+      "description": "Game designed to teach school-aged children how to effectively prompt AI.",
+      "tags": ["Python", "Google web-speech API", "pygame", "Gemini API"],
       "devpost": "https://devpost.com/software/duckie-aiventure",
-      "image": "",
+      "image": "images/hackathon_duckie_aiventure.png",
       "imageAlt": "Swamphacks 2024 — Duckie AI Venture preview"
     }
   ]

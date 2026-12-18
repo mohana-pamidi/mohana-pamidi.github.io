@@ -4,7 +4,7 @@
   "layout": "minimal",
   "entries": [
     {
-      "title": "NeuraIPS 2026 - reply",
+      "title": "Do Deep Networks Forget Initialization? Reproducing and stress-testing a forgetting-time claim on ResNet-9/CIFAR-10.",
       "status": "ongoing",
       "statusLabel": "Ongoing"
     }

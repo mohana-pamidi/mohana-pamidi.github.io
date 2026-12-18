@@ -13,6 +13,8 @@ const vertexShader = /* glsl */ `
 
   uniform float uTime;
   uniform float uPixelRatio;
+  uniform vec3 uStarColor;
+  uniform float uAlphaScale;
 
   varying vec3 vColor;
   varying float vAlpha;
@@ -24,10 +26,10 @@ const vertexShader = /* glsl */ `
     // Occasional blink: a sharp dip in brightness for a fraction of each cycle
     float blink = pow(max(sin(uTime * aSpeed * 0.35 + aPhase * 2.0), 0.0), 12.0);
 
-    vAlpha = aBright * (0.6 + 0.4 * pulse) * (1.0 - 0.8 * blink) * 1.5;
+    vAlpha = aBright * (0.6 + 0.4 * pulse) * (1.0 - 0.8 * blink) * 1.5 * uAlphaScale;
     gl_PointSize = aSize * uPixelRatio * (0.85 + 0.4 * pulse);
 
-    vColor = aColor;
+    vColor = aColor * uStarColor;
     gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
   }
 `;
@@ -103,11 +105,29 @@ export async function startSky(canvas, url = `${import.meta.env.BASE_URL}sky.jso
     uniforms: {
       uTime: { value: 0 },
       uPixelRatio: { value: renderer.getPixelRatio() },
+      uStarColor: { value: new THREE.Color(1, 1, 1) },
+      uAlphaScale: { value: 1 },
     },
     transparent: true,
     depthWrite: false,
     blending: THREE.AdditiveBlending,
   });
+
+  function applySkyTheme(theme) {
+    if (theme === "light") {
+      material.uniforms.uStarColor.value.setRGB(1.0, 0.68, 0.3);
+      material.uniforms.uAlphaScale.value = 1.35;
+      material.blending = THREE.NormalBlending;
+    } else {
+      material.uniforms.uStarColor.value.setRGB(1.0, 1.0, 1.0);
+      material.uniforms.uAlphaScale.value = 1.0;
+      material.blending = THREE.AdditiveBlending;
+    }
+    material.needsUpdate = true;
+  }
+
+  applySkyTheme(document.documentElement.dataset.theme || "dark");
+  window.addEventListener("themechange", (e) => applySkyTheme(e.detail.theme));
 
   scene.add(new THREE.Points(geometry, material));
 
