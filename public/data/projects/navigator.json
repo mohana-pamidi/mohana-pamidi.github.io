@@ -5,7 +5,7 @@
   "status": "ongoing",
   "statusLabel": "Ongoing",
   "tags": ["LiDAR", "Perception", "ROS", "C++", "Python"],
-  "intro": "Autonomous surface vehicle perception work at the Machine Intelligence Lab (MIL) — converting raw 3D LiDAR point clouds into actionable marine obstacle tracks.",
+  "intro": "Autonomous surface vehicle perception work at the Machine Intelligence Lab (MIL). Converting raw 3D LiDAR point clouds into obstacle tracks.",
   "sections": [
     {
       "heading": "Overview",
