@@ -48,7 +48,8 @@ const fragmentShader = /* glsl */ `
 `;
 
 export async function startSky(canvas, url = `${import.meta.env.BASE_URL}sky.json`) {
-  const stars = await fetch(url).then((r) => r.json());
+  const allStars = await fetch(url).then((r) => r.json());
+  const stars = allStars.filter((_, i) => i % 2 === 0);
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.setPixelRatio(window.devicePixelRatio);
@@ -115,7 +116,7 @@ export async function startSky(canvas, url = `${import.meta.env.BASE_URL}sky.jso
 
   function applySkyTheme(theme) {
     if (theme === "light") {
-      material.uniforms.uStarColor.value.setRGB(1.0, 0.68, 0.3);
+      material.uniforms.uStarColor.value.setRGB(0.45, 0.74, 1.0);
       material.uniforms.uAlphaScale.value = 1.35;
       material.blending = THREE.NormalBlending;
     } else {

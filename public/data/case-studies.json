@@ -1,12 +1,13 @@
 {
   "title": "Case Studies",
-  "intro": "Applied research and deep-dive technical analyses.",
+  "intro": "Personal deep dives.",
   "layout": "minimal",
   "entries": [
     {
       "title": "Do Deep Networks Forget Initialization? Reproducing and stress-testing a forgetting-time claim on ResNet-9/CIFAR-10.",
       "status": "ongoing",
-      "statusLabel": "Ongoing"
+      "statusLabel": "Ongoing", 
+      "ref": "https://arxiv.org/abs/2605.29152v1"
     }
   ]
 }

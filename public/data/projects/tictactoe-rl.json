@@ -5,6 +5,7 @@
   "status": "complete",
   "statusLabel": "Complete",
   "tags": ["Python", "Reinforcement Learning", "Q-Learning"],
+  "github": "",
   "intro": "Reinforcement learning project training an agent to master Tic-Tac-Toe through self-play and value iteration.",
   "sections": [
     {
@@ -19,5 +20,14 @@
         "Placeholder for policy visualizations or code repository link."
       ]
     }
-  ]
+  ],
+  "architecture": {
+    "summary": "Placeholder for Tic-Tac-Toe RL self-play architecture.",
+    "flow": [
+      "Board State Encoding",
+      "Epsilon-Greedy Action Selection",
+      "Self-Play Environment & Reward Shaping",
+      "Tabular Q-Value Update & Policy Evaluation"
+    ]
+  }
 }

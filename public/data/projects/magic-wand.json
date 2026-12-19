@@ -3,15 +3,48 @@
   "backLabel": "← Back to Projects",
   "title": "Magic Wand",
   "status": "complete",
-  "statusLabel": "complete",
+  "statusLabel": "complete • Aug 2024",
   "tags": ["Hardware", "Embedded", "TinyML"],
+  "github": "https://github.com/frooia/Magic-Wand",
   "intro": "A gesture-controlled “magic wand” that uses Arduino Nano BLE Sense and ESP32 microcontrollers to capture real-time motion data.",
   "sections": [
     {
       "heading": "Overview",
-      "body": "https://github.com/frooia/Magic-Wand"
-
-
+      "body": "Gesture recognition pipeline capturing IMU motion data on Arduino Nano BLE Sense and ESP32.",
+      "bullets": [
+        "Piezoelectric speaker and BLE sense Bluetooth connection.",
+        "Trained TensorflowLite model using Edge Impulse"
+      ]
     }
-  ]
+  ],
+  "architecture": {
+    "summary": "TensorFlowLite Model architecture",
+    "flow": [
+      {
+        "name": "Input Layer",
+        "detail": "1x78"
+      },
+      {
+        "name": "Dense + ReLU",
+        "detail": "78->32"
+      },
+      {
+        "name": "Dense + ReLU",
+        "detail": "32->16"
+      },
+      {
+        "name": "Dense + ReLU",
+        "detail": "16->16"
+      },
+      {
+        "name": "Dense ",
+        "detail": "78->4"
+      },
+      {
+        "name": "SoftMax",
+        "detail": "4 Gesture outputs (Up/down/left/right)"
+      }
+
+    ]
+  }
 }

@@ -1,6 +1,6 @@
 {
   "title": "Publications",
-  "intro": "Papers, preprints, and research manuscripts.",
+  "intro": "Academic Papers",
   "layout": "minimal",
   "entries": [
     {
@@ -8,7 +8,7 @@
       "status": "ongoing",
       "statusLabel": "Incoming · IROS",
       "description": "Preaparing Problem formualtion for algorithms for racing F1TENTH cars.",
-      "tags": ["IROS", "Robotics", "In Preparation"]
+      "tags": ["IROS", "Robotics", "In Preparation", "Trustworth Engineered Autonomy Lab"]
     }
   ]
 }

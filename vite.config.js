@@ -11,6 +11,7 @@ export default defineConfig({
         journey: resolve(import.meta.dirname, "journey.html"),
         contact: resolve(import.meta.dirname, "contact.html"),
         "missions/projects": resolve(import.meta.dirname, "missions/projects.html"),
+        "missions/projects/unity-sim": resolve(import.meta.dirname, "missions/projects/unity-sim.html"),
         "missions/projects/navigator": resolve(import.meta.dirname, "missions/projects/navigator.html"),
         "missions/projects/subjugator": resolve(import.meta.dirname, "missions/projects/subjugator.html"),
         "missions/projects/knn-planes": resolve(import.meta.dirname, "missions/projects/knn-planes.html"),

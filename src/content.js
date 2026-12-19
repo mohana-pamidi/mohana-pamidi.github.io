@@ -130,11 +130,20 @@ function renderEntries(entries, layout) {
     if (entry.description) card.appendChild(el("p", null, entry.description));
     const tags = renderTags(entry.tags);
     if (tags) card.appendChild(tags);
+    const actions = [];
     if (entry.href) {
-      card.appendChild(renderLink(entry.href, entry.cta || "→ Open Project"));
+      actions.push(renderLink(entry.href, entry.cta || "→ Open Project"));
+    }
+    if (entry.github && /^https?:\/\//i.test(entry.github)) {
+      actions.push(renderLink(entry.github, "→ GitHub", true));
     }
     if (entry.devpost && /^https?:\/\//i.test(entry.devpost)) {
-      card.appendChild(renderLink(entry.devpost, "→ Devpost", true));
+      actions.push(renderLink(entry.devpost, "→ Devpost", true));
+    }
+    if (actions.length) {
+      const bar = el("div", "entry-actions");
+      for (const link of actions) bar.appendChild(link);
+      card.appendChild(bar);
     }
     grid.appendChild(card);
   }
@@ -241,36 +250,131 @@ function renderContactLinks(links) {
   return list;
 }
 
+function normalizeArchitecture(data) {
+  let raw = data.architecture ?? data.Architecture;
+  if (raw === undefined && data.sections?.length) {
+    for (const sec of data.sections) {
+      if (sec.architecture !== undefined) {
+        raw = sec.architecture;
+        break;
+      }
+      if (sec.Architecture !== undefined) {
+        raw = sec.Architecture;
+        break;
+      }
+    }
+  }
+  return raw;
+}
+
+function renderArchitecturePanel(arch) {
+  const aside = el("aside", "architecture-panel");
+  aside.setAttribute("aria-label", "Project architecture");
+
+  const header = el("div", "arch-header");
+  header.appendChild(el("span", "category-tag", "Architecture"));
+  aside.appendChild(header);
+
+  if (typeof arch === "string") {
+    if (arch.includes("\n")) {
+      aside.appendChild(el("pre", "arch-diagram", arch));
+    } else {
+      const p = el("p", "arch-summary", arch);
+      aside.appendChild(p);
+    }
+    return aside;
+  }
+
+  if (Array.isArray(arch)) {
+    const list = el("div", "arch-flow");
+    arch.forEach((step, idx) => {
+      if (idx > 0) list.appendChild(el("div", "arch-arrow", "↓"));
+      list.appendChild(el("div", "arch-node", step));
+    });
+    aside.appendChild(list);
+    return aside;
+  }
+
+  if (arch && typeof arch === "object") {
+    if (arch.title) aside.appendChild(el("h2", "arch-title", arch.title));
+    if (arch.summary) {
+      const p = el("p", "arch-summary");
+      appendMultilineText(p, arch.summary);
+      aside.appendChild(p);
+    }
+    if (arch.diagram) {
+      aside.appendChild(el("pre", "arch-diagram", arch.diagram));
+    }
+    const steps = arch.flow || arch.layers || arch.nodes;
+    if (steps?.length) {
+      const list = el("div", "arch-flow");
+      steps.forEach((step, idx) => {
+        if (idx > 0) list.appendChild(el("div", "arch-arrow", "↓"));
+        if (typeof step === "string") {
+          list.appendChild(el("div", "arch-node", step));
+        } else if (step && typeof step === "object") {
+          const box = el("div", "arch-node");
+          if (step.name) box.appendChild(el("strong", null, step.name));
+          if (step.detail) box.appendChild(el("span", "arch-node-detail", step.detail));
+          list.appendChild(box);
+        }
+      });
+      aside.appendChild(list);
+    }
+    if (arch.bullets?.length) {
+      const ul = el("ul", "detail-bullets");
+      for (const b of arch.bullets) ul.appendChild(el("li", null, b));
+      aside.appendChild(ul);
+    }
+  }
+
+  return aside;
+}
+
 function renderContentPage(root, data) {
+  const arch = normalizeArchitecture(data);
   const frag = document.createDocumentFragment();
+  const main = arch ? el("div", "project-main") : frag;
+
   if (data.backHref) {
     const back = renderLink(data.backHref, data.backLabel || "← Back");
     back.className = "back-link";
     frag.appendChild(back);
   }
 
-  if (data.title) frag.appendChild(el("h1", null, data.title));
+  if (data.title) main.appendChild(el("h1", null, data.title));
 
-  if (data.statusLabel || data.tags?.length) {
+  if (data.statusLabel || data.tags?.length || data.github) {
     const meta = el("div", "detail-meta");
     const badge = renderStatusBadge(data.status, data.statusLabel);
     if (badge) meta.appendChild(badge);
     const tags = renderTags(data.tags);
     if (tags) meta.appendChild(tags);
-    frag.appendChild(meta);
+    if (data.github && /^https?:\/\//i.test(data.github)) {
+      meta.appendChild(renderLink(data.github, "→ GitHub", true));
+    }
+    main.appendChild(meta);
   }
 
   if (data.intro) {
     const p = el("p");
     appendMultilineText(p, data.intro);
-    frag.appendChild(p);
+    main.appendChild(p);
   }
 
-  if (data.panels?.length) frag.appendChild(renderPanels(data.panels));
-  if (data.entries?.length) frag.appendChild(renderEntries(data.entries, data.layout));
-  if (data.links?.length) frag.appendChild(renderContactLinks(data.links));
-  if (data.sections?.length) frag.appendChild(renderDetailSections(data.sections));
-  if (data.events?.length) frag.appendChild(renderTimeline(data));
+  if (data.panels?.length) main.appendChild(renderPanels(data.panels));
+  if (data.entries?.length) main.appendChild(renderEntries(data.entries, data.layout));
+  if (data.links?.length) main.appendChild(renderContactLinks(data.links));
+  if (data.sections?.length) main.appendChild(renderDetailSections(data.sections));
+  if (data.events?.length) main.appendChild(renderTimeline(data));
+
+  if (arch) {
+    root.classList.add("content-project");
+    const layout = el("div", "project-layout");
+    layout.appendChild(main);
+    layout.appendChild(renderArchitecturePanel(arch));
+    frag.appendChild(layout);
+  }
 
   root.replaceChildren(frag);
 }
@@ -287,9 +391,25 @@ export async function loadPageContent() {
   const url = `${import.meta.env.BASE_URL}data/${page}.json`;
 
   try {
-    const res = await fetch(url);
+    const requests = [fetch(url)];
+    if (page.startsWith("projects/")) {
+      requests.push(fetch(`${import.meta.env.BASE_URL}data/projects.json`));
+    }
+
+    const [res, projectsRes] = await Promise.all(requests);
     if (!res.ok) throw new Error(`Failed to load ${url}: ${res.status}`);
     const data = await res.json();
+
+    if (projectsRes?.ok) {
+      const projectsData = await projectsRes.json();
+      const targetHref = `missions/${page}.html`;
+      const match = projectsData.entries?.find(
+        (entry) => entry.href?.replace(/^\/+/, "") === targetHref
+      );
+      if (match?.github) {
+        data.github = match.github;
+      }
+    }
 
     if (page === "index") {
       renderIndex(root, data);

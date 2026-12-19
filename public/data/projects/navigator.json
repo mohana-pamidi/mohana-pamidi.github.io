@@ -5,6 +5,7 @@
   "status": "ongoing",
   "statusLabel": "Ongoing",
   "tags": ["LiDAR", "Perception", "ROS", "C++", "Python"],
+  "github": "",
   "intro": "Autonomous surface vehicle perception work at the Machine Intelligence Lab (MIL). Converting raw 3D LiDAR point clouds into obstacle tracks.",
   "sections": [
     {
@@ -19,5 +20,14 @@
         "Placeholder for benchmarks, ROS nodes, and field-testing results."
       ]
     }
-  ]
+  ],
+  "architecture": {
+    "summary": "Placeholder for NaviGator perception architecture.",
+    "flow": [
+      "3D LiDAR Point Cloud Stream",
+      "Filtering & Water-Plane Removal",
+      "Obstacle Clustering & Tracking",
+      "ROS Navigation Frame Output"
+    ]
+  }
 }

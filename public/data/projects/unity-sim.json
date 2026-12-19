@@ -5,6 +5,7 @@
   "status": "starting",
   "statusLabel": "starting",
   "tags": ["Unity", "ROS"],
+  "github": "",
   "intro": "Reinforcement learning project training an agent to master Tic-Tac-Toe through self-play and value iteration.",
   "sections": [
     {
@@ -19,5 +20,14 @@
         "Placeholder for policy visualizations or code repository link."
       ]
     }
-  ]
+  ],
+  "architecture": {
+    "summary": "Placeholder for Unity-based multi-agent RobotX simulator architecture.",
+    "flow": [
+      "Unity Physics & Marine Environment",
+      "Simulated Sensors & Vessel Dynamics",
+      "ROS Bridge / Multi-Agent Messaging",
+      "Autonomy Stack Testing"
+    ]
+  }
 }

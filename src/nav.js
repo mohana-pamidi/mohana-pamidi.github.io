@@ -20,6 +20,7 @@ const NAV_TREE = [
         path: "/missions/projects.html",
         type: "dir",
         children: [
+          { label: "unity-sim.md", path: "/missions/projects/unity-sim.html", type: "file" },
           { label: "navigator.md", path: "/missions/projects/navigator.html", type: "file" },
           { label: "subjugator.md", path: "/missions/projects/subjugator.html", type: "file" },
           { label: "knn-planes.md", path: "/missions/projects/knn-planes.html", type: "file" },

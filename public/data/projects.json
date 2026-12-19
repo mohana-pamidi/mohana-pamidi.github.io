@@ -9,7 +9,8 @@
       "description": "shared simulator for RobotX competition.",
       "tags": ["Unity", "ROS", "C++", "Python"],
       "href": "missions/projects/unity-sim.html",
-      "cta": "→ Open Project"
+      "cta": "→ Open Project",
+      "github": "https://github.com/uf-mil/unity-sim"
     },
     {
       "title": "NaviGator — LiDAR & Perception Pipeline",
@@ -18,17 +19,33 @@
       "description": "LiDAR and perception pipeline for the NaviGator autonomous surface vehicle (MIL), processing point clouds for obstacle detection and marine navigation.",
       "tags": ["LiDAR", "Perception", "ROS", "C++", "Python"],
       "href": "missions/projects/navigator.html",
-      "cta": "→ Open Project"
+      "cta": "→ Open Project",
+      "github": "https://github.com/uf-mil/mil2/tree/main/src/prop/perception/pcd"
     },
+
     {
-      "title": "SubjuGator — Reinforcement Learning/Sensor Monitoring",
+      "slug": "subjugator-rl",
+      "title": "SubjuGator: Reinforcement Learning Navigation",
+      "status": "ongoing",
+      "statusLabel": "Research",
+      "description": "Side research project training a reinforcement learning policy for point-to-point navigation of the SubjuGator AUV.",
+      "tags": ["Reinforcement Learning", "Python", "ROS"],
+      "href": "missions/projects/subjugator-rl.html",
+      "cta": "→ Open Project",
+      "github": "https://github.com/uf-mil/mil2/tree/Reinforcement_Learning"
+    }, 
+    {
+      "slug": "subjugator-sensor-monitoring",
+      "title": "SubjuGator: Sensor Health Monitoring",
       "status": "ongoing",
       "statusLabel": "Ongoing",
-      "description": "Simple Reinfocment learning policy for point-to-point navigation. Sensor Health Monitoring and filtering for realiable sensor data.",
-      "tags": ["Telemetry", "Dashboard", "Sensors", "Python", "ROS"],
-      "href": "missions/projects/subjugator.html",
-      "cta": "→ Open Project"
+      "description": "Health monitoring and filtering for SubjuGator's sensor streams to keep downstream data reliable.",
+      "tags": ["Telemetry", "Sensors", "Python", "ROS"],
+      "href": "missions/projects/subjugator-sensor-monitoring.html",
+      "cta": "→ Open Project",
+      "github": null
     },
+
     {
       "title": "KNN Plane Scheduling System",
       "status": "complete",
@@ -36,7 +53,8 @@
       "description": "Team Tech Design Team project: plane scheduling system using K-Nearest Neighbors classification of takeoff vs. no-takeoff conditions to plan flight routes.",
       "tags": ["Python", "KNN", "Classification", "Route Planning"],
       "href": "missions/projects/knn-planes.html",
-      "cta": "→ Open Project"
+      "cta": "→ Open Project",
+      "github": "https://github.com/ufswe/teamtech25-26"
     },
     {
       "title": "Tic-Tac-Toe RL",
@@ -45,7 +63,8 @@
       "description": "Reinforcement learning agent trained via self-play on Tic-Tac-Toe, exploring state-action value estimation, reward shaping, and policy convergence.",
       "tags": ["Python", "Reinforcement Learning", "Q-Learning"],
       "href": "missions/projects/tictactoe-rl.html",
-      "cta": "→ Open Project"
+      "cta": "→ Open Project",
+      "github": "https://github.com/mohana-pamidi/TicTacToe-RL-Agent/tree/cd0e03ddfdf26253058f4115bbfffe773fd7c27c"
     },
     {
       "title": "Magic Wand",
@@ -54,7 +73,8 @@
       "description": "Placeholder description for the Magic Wand project — ready for hardware, firmware, and gesture-pipeline details.",
       "tags": ["Hardware", "Embedded", "Placeholder"],
       "href": "missions/projects/magic-wand.html",
-      "cta": "→ Open Project"
+      "cta": "→ Open Project",
+      "github": "https://github.com/frooia/Magic-Wand"
     }
   ]
 }

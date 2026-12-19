@@ -5,6 +5,7 @@
   "status": "complete",
   "statusLabel": "Complete",
   "tags": ["Python", "KNN", "Classification", "Route Planning"],
+  "github": "",
   "intro": "Team Tech Design Team project: a flight-scheduling and route-planning system powered by K-Nearest Neighbors classification of takeoff vs. no-takeoff conditions.",
   "sections": [
     {
@@ -19,5 +20,14 @@
         "Presented as part of the Team Tech Design Team and CACI project showcase."
       ]
     }
-  ]
+  ],
+  "architecture": {
+    "summary": "Placeholder for KNN flight-scheduling and route-planning architecture.",
+    "flow": [
+      "Weather & Operational Feature Ingestion",
+      "KNN Takeoff / No-Takeoff Classifier",
+      "Route & Schedule Optimizer",
+      "Flight Plan Output"
+    ]
+  }
 }
