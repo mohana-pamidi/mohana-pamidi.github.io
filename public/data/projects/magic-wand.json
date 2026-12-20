@@ -3,7 +3,7 @@
   "backLabel": "← Back to Projects",
   "title": "Magic Wand",
   "status": "complete",
-  "statusLabel": "complete • Aug 2024",
+  "statusLabel": "complete | Aug 2024",
   "tags": ["Hardware", "Embedded", "TinyML"],
   "github": "https://github.com/frooia/Magic-Wand",
   "intro": "A gesture-controlled “magic wand” that uses Arduino Nano BLE Sense and ESP32 microcontrollers to capture real-time motion data.",

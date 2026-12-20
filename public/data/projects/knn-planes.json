@@ -3,20 +3,26 @@
   "backLabel": "← Back to Projects",
   "title": "KNN Plane Scheduling System",
   "status": "complete",
-  "statusLabel": "Complete",
+  "statusLabel": "Complete | Apr 2026",
   "tags": ["Python", "KNN", "Classification", "Route Planning"],
   "github": "",
   "intro": "Team Tech Design Team project: a flight-scheduling and route-planning system powered by K-Nearest Neighbors classification of takeoff vs. no-takeoff conditions.",
+  "images": [
+    {
+      "src": "images/IMG_3512.jpg",
+      "alt": "Team Tech Design Team presenting the plane route optimization project"
+    }
+  ],
   "sections": [
     {
       "heading": "Problem & Approach",
       "body": "Evaluated environmental and operational features to classify whether a plane can safely take off or must be held/rerouted, feeding those predictions into route planning."
     },
     {
-      "heading": "Implementation Highlights",
+      "heading": "Implementation",
       "bullets": [
-        "Trained and tuned a K-Nearest Neighbors classifier on takeoff vs. no-takeoff conditions.",
-        "Integrated classification outputs into the flight scheduling and route optimization workflow.",
+        "Trained and tuned a K-Nearest Neighbors classifier on high vs. medium vs. low weather risk conditions for plane routes",
+        "Integrated classification outputs into cost network",
         "Presented as part of the Team Tech Design Team and CACI project showcase."
       ]
     }
@@ -25,8 +31,11 @@
     "summary": "Placeholder for KNN flight-scheduling and route-planning architecture.",
     "flow": [
       "Weather & Operational Feature Ingestion",
-      "KNN Takeoff / No-Takeoff Classifier",
-      "Route & Schedule Optimizer",
+      "KNN High/Medium/Low risk",
+      "weather risk",
+      "weather risk + Co2 EMission + traffic density + distance to dest. = total cost ", 
+      "Build cost network", 
+      "pathfinding over cost network",
       "Flight Plan Output"
     ]
   }

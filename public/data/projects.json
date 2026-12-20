@@ -1,9 +1,9 @@
 {
   "title": "Projects",
-  "intro": "Robotics perception pipelines, telemetry dashboards, machine learning systems, and independent engineering builds.",
+  "intro": "Robotics perception pipelines, machine learning systems, and independent engineering builds.",
   "entries": [
     {
-      "title": "Multi-Agent Sim — Unity-based sim",
+      "title": "Unity-sim",
       "status": "ongoing",
       "statusLabel": "Ongoing",
       "description": "shared simulator for RobotX competition.",
@@ -13,10 +13,10 @@
       "github": "https://github.com/uf-mil/unity-sim"
     },
     {
-      "title": "NaviGator — LiDAR & Perception Pipeline",
+      "title": "PropaGator",
       "status": "ongoing",
       "statusLabel": "Ongoing",
-      "description": "LiDAR and perception pipeline for the NaviGator autonomous surface vehicle (MIL), processing point clouds for obstacle detection and marine navigation.",
+      "description": "LiDAR and perception pipeline for the PropaGator autonomous surface vehicle (MIL), processing point clouds for obstacle detection and marine navigation.",
       "tags": ["LiDAR", "Perception", "ROS", "C++", "Python"],
       "href": "missions/projects/navigator.html",
       "cta": "→ Open Project",
@@ -24,27 +24,28 @@
     },
 
     {
-      "slug": "subjugator-rl",
-      "title": "SubjuGator: Reinforcement Learning Navigation",
+      "slug": "subjuator",
+      "title": "SubjuGator9",
       "status": "ongoing",
       "statusLabel": "Research",
-      "description": "Side research project training a reinforcement learning policy for point-to-point navigation of the SubjuGator AUV.",
+      "description": "Side research project training a reinforcement learning policy for point-to-point navigation and sensor health monitoring.",
       "tags": ["Reinforcement Learning", "Python", "ROS"],
-      "href": "missions/projects/subjugator-rl.html",
+      "href": "missions/projects/subjugator.html",
       "cta": "→ Open Project",
       "github": "https://github.com/uf-mil/mil2/tree/Reinforcement_Learning"
     }, 
     {
-      "slug": "subjugator-sensor-monitoring",
-      "title": "SubjuGator: Sensor Health Monitoring",
+      "slug": "TEA",
+      "title": "Defensive f1TENTH racing",
       "status": "ongoing",
-      "statusLabel": "Ongoing",
-      "description": "Health monitoring and filtering for SubjuGator's sensor streams to keep downstream data reliable.",
-      "tags": ["Telemetry", "Sensors", "Python", "ROS"],
-      "href": "missions/projects/subjugator-sensor-monitoring.html",
+      "statusLabel": "Research",
+      "description": "",
+      "tags": ["Game Theory", "Python", "TEA Lab"],
+      "href": "missions/projects/tea-lab.html",
       "cta": "→ Open Project",
-      "github": null
-    },
+      "github": "https://github.com/Trustworthy-Engineered-Autonomy-Lab/F1Tenth-Parallel-Simulation-Manager"
+    }, 
+
 
     {
       "title": "KNN Plane Scheduling System",
@@ -70,7 +71,7 @@
       "title": "Magic Wand",
       "status": "complete",
       "statusLabel": "Complete",
-      "description": "Placeholder description for the Magic Wand project — ready for hardware, firmware, and gesture-pipeline details.",
+      "description": "Geature recognition",
       "tags": ["Hardware", "Embedded", "Placeholder"],
       "href": "missions/projects/magic-wand.html",
       "cta": "→ Open Project",

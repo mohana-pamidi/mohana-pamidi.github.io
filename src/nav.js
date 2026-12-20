@@ -23,6 +23,7 @@ const NAV_TREE = [
           { label: "unity-sim.md", path: "/missions/projects/unity-sim.html", type: "file" },
           { label: "navigator.md", path: "/missions/projects/navigator.html", type: "file" },
           { label: "subjugator.md", path: "/missions/projects/subjugator.html", type: "file" },
+          { label: "tea-lab.md", path: "/missions/projects/tea-lab.html", type: "file" },
           { label: "knn-planes.md", path: "/missions/projects/knn-planes.html", type: "file" },
           { label: "tictactoe-rl.md", path: "/missions/projects/tictactoe-rl.html", type: "file" },
           { label: "magic-wand.md", path: "/missions/projects/magic-wand.html", type: "file" },

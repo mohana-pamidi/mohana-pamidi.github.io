@@ -1,33 +1,58 @@
 {
   "backHref": "missions/projects.html",
   "backLabel": "← Back to Projects",
-  "title": "NaviGator — LiDAR & Perception Pipeline",
+  "title": "PropaGator — LiDAR & Perception Pipeline",
   "status": "ongoing",
-  "statusLabel": "Ongoing",
-  "tags": ["LiDAR", "Perception", "ROS", "C++", "Python"],
+  "statusLabel": "Ongoing - RobotX Singapore",
+  "tags": ["LiDAR", "pcl_ros", "C++"],
   "github": "",
   "intro": "Autonomous surface vehicle perception work at the Machine Intelligence Lab (MIL). Converting raw 3D LiDAR point clouds into obstacle tracks.",
+  "images": [
+    {
+      "src": "images/projects_boat_image.png",
+      "alt": "PropaGator autonomous surface vehicle navigating buoys"
+    },
+    {
+      "src": "images/projects_LidarImage.png",
+      "alt": "3D LiDAR point cloud visualization"
+    },
+    {
+      "src": "images/IMG_1545.JPG",
+      "alt": "UF MIL team at the 2026 Maritime RobotX Challenge in Singapore"
+    }
+  ],
+  "videos": [
+    {
+      "src": "images/IMG_2691.MOV",
+      "alt": "PropaGator LiDAR perception test video"
+    }
+  ],
   "sections": [
     {
       "heading": "Overview",
-      "body": "Placeholder for NaviGator perception objectives, marine environment challenges (water reflections, wave pitch/roll, buoys), and integration with the autonomy stack."
+      "body": "PropaGator's liDAR stack including cloud pre-processing, clustering, and relibable cluster tracking of bouys."
     },
     {
       "heading": "Pipeline & Architecture",
       "bullets": [
-        "Point cloud filtering, ground/water-plane removal, and clustering for surface obstacles.",
-        "Sensor fusion and spatial transformation into the vessel navigation frame.",
-        "Placeholder for benchmarks, ROS nodes, and field-testing results."
+        "VLP16 veldyne driver hardware launch",
+        "testing in simulation enviorment (gazebo)", 
+        "mutliple testing sessions involved finding crop-out regions and a need to track clusters", 
+        "Global Nearest neighbors was originally used but switched to used the Hungarian algorithm."
       ]
     }
   ],
   "architecture": {
-    "summary": "Placeholder for NaviGator perception architecture.",
+    "summary": "",
     "flow": [
       "3D LiDAR Point Cloud Stream",
-      "Filtering & Water-Plane Removal",
-      "Obstacle Clustering & Tracking",
-      "ROS Navigation Frame Output"
+      "passThrough/crop filters",
+      "Ground/water removal",
+      "Voxel grid Downsampling",
+      "Clustering - Euclidean distance",
+      "bounding box + centroid",
+      "Track assignment and associaition",
+      "tracks/clusters publisher"
     ]
   }
 }

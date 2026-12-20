@@ -14,6 +14,7 @@ export default defineConfig({
         "missions/projects/unity-sim": resolve(import.meta.dirname, "missions/projects/unity-sim.html"),
         "missions/projects/navigator": resolve(import.meta.dirname, "missions/projects/navigator.html"),
         "missions/projects/subjugator": resolve(import.meta.dirname, "missions/projects/subjugator.html"),
+        "missions/projects/tea-lab": resolve(import.meta.dirname, "missions/projects/tea-lab.html"),
         "missions/projects/knn-planes": resolve(import.meta.dirname, "missions/projects/knn-planes.html"),
         "missions/projects/tictactoe-rl": resolve(import.meta.dirname, "missions/projects/tictactoe-rl.html"),
         "missions/projects/magic-wand": resolve(import.meta.dirname, "missions/projects/magic-wand.html"),

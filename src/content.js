@@ -150,6 +150,50 @@ function renderEntries(entries, layout) {
   return grid;
 }
 
+function renderDetailMedia(data) {
+  const raw = [
+    ...(data.images?.length ? data.images : data.image ? [data.image] : []),
+    ...(data.videos?.length ? data.videos : data.video ? [data.video] : []),
+  ];
+  if (!raw.length) return null;
+
+  const wrap = el("div", "detail-media");
+  for (const item of raw) {
+    const src = typeof item === "string" ? item : item?.src;
+    if (!src) continue;
+    const url = /^https?:\/\//i.test(src)
+      ? src
+      : `${import.meta.env.BASE_URL}${src.replace(/^\/+/, "")}`;
+    const isVideo = /\.(mp4|mov|webm|ogg)$/i.test(src) || (typeof item === "object" && item.type === "video");
+
+    const fig = el("figure", "detail-media-item");
+    if (isVideo) {
+      const video = el("video");
+      video.src = url;
+      video.controls = true;
+      video.playsInline = true;
+      video.muted = true;
+      video.loop = true;
+      video.preload = "metadata";
+      if (typeof item === "object" && item.alt) {
+        video.setAttribute("aria-label", item.alt);
+      }
+      fig.appendChild(video);
+    } else {
+      const img = el("img");
+      img.src = url;
+      img.alt = (typeof item === "object" && item.alt) || data.imageAlt || data.title || "Project image";
+      img.loading = "lazy";
+      fig.appendChild(img);
+    }
+    if (typeof item === "object" && item.caption) {
+      fig.appendChild(el("figcaption", null, item.caption));
+    }
+    wrap.appendChild(fig);
+  }
+  return wrap.children.length ? wrap : null;
+}
+
 function renderDetailSections(sections) {
   const wrap = el("div", "detail-sections");
   for (const sec of sections) {
@@ -361,6 +405,9 @@ function renderContentPage(root, data) {
     appendMultilineText(p, data.intro);
     main.appendChild(p);
   }
+
+  const detailMedia = renderDetailMedia(data);
+  if (detailMedia) main.appendChild(detailMedia);
 
   if (data.panels?.length) main.appendChild(renderPanels(data.panels));
   if (data.entries?.length) main.appendChild(renderEntries(data.entries, data.layout));

@@ -2,30 +2,28 @@
   "backHref": "missions/projects.html",
   "backLabel": "← Back to Projects",
   "title": "unity-sim",
-  "status": "starting",
-  "statusLabel": "starting",
-  "tags": ["Unity", "ROS"],
-  "github": "",
-  "intro": "Reinforcement learning project training an agent to master Tic-Tac-Toe through self-play and value iteration.",
+  "status": "ongoing",
+  "statusLabel": "ongoing",
+  "tags": ["Unity", "ROS", "simulation"],
+  "github": "https://github.com/uf-mil/unity-sim",
+  "intro": "",
+  "images": [
+    {
+      "src": "images/projects_unity_sim.webp",
+      "alt": "Unity-based multi-agent RobotX simulator"
+    }
+  ],
   "sections": [
     {
       "heading": "Overview",
-      "body": "Placeholder for training setup, exploration vs. exploitation schedule (epsilon-greedy), and evaluation against random and minimax baselines."
-    },
-    {
-      "heading": "Takeaways",
-      "bullets": [
-        "Implemented state encoding, reward shaping, and tabular Q-value updates.",
-        "Measured convergence speed and win/draw rates across training episodes.",
-        "Placeholder for policy visualizations or code repository link."
-      ]
+      "body": "Unity-based multi-agent RobotX simulator. Currently in progress"
     }
   ],
   "architecture": {
-    "summary": "Placeholder for Unity-based multi-agent RobotX simulator architecture.",
+    "summary": "",
     "flow": [
       "Unity Physics & Marine Environment",
-      "Simulated Sensors & Vessel Dynamics",
+      "Simulated Sensors & Vessel Dynamics (seperate for each vehicle)",
       "ROS Bridge / Multi-Agent Messaging",
       "Autonomy Stack Testing"
     ]

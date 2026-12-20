@@ -3,31 +3,32 @@
   "backLabel": "← Back to Projects",
   "title": "Tic-Tac-Toe RL",
   "status": "complete",
-  "statusLabel": "Complete",
+  "statusLabel": "Complete | Aug 2025",
   "tags": ["Python", "Reinforcement Learning", "Q-Learning"],
   "github": "",
-  "intro": "Reinforcement learning project training an agent to master Tic-Tac-Toe through self-play and value iteration.",
+  "intro": "Reinforcement learning project training an agent to win Tic-Tac-Toe.",
   "sections": [
     {
       "heading": "Overview",
-      "body": "Placeholder for training setup, exploration vs. exploitation schedule (epsilon-greedy), and evaluation against random and minimax baselines."
+      "body": "Simple q-learning using epsilon-greedy and sparse rewards"
+
     },
     {
       "heading": "Takeaways",
       "bullets": [
         "Implemented state encoding, reward shaping, and tabular Q-value updates.",
         "Measured convergence speed and win/draw rates across training episodes.",
-        "Placeholder for policy visualizations or code repository link."
+        "Saw better convergernce iwth an adaptive learning rate."
       ]
     }
   ],
   "architecture": {
-    "summary": "Placeholder for Tic-Tac-Toe RL self-play architecture.",
+    "summary": "",
     "flow": [
       "Board State Encoding",
-      "Epsilon-Greedy Action Selection",
-      "Self-Play Environment & Reward Shaping",
-      "Tabular Q-Value Update & Policy Evaluation"
+      "Environment game loop",
+      "Epsilon-Greedy action selection",
+      "Q-Value Update & Policy Evaluation"
     ]
   }
 }

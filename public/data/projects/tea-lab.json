@@ -1,0 +1,50 @@
+{
+  "backHref": "missions/projects.html",
+  "backLabel": "← Back to Projects",
+  "title": "Defensive Maneuvering — Game Theory & Roadmap Search",
+  "status": "ongoing",
+  "statusLabel": "Ongoing",
+  "tags": ["Trustworthy Engineered Autonomy Lab", "Game Theory", "F1TENTH"],
+  "github": "https://github.com/Trustworthy-Engineered-Autonomy-Lab/F1Tenth-Parallel-Simulation-Manager",
+  "intro": "Autonomous defensive maneuvering for F1TENTH racing using game-theoretic blocking and roadmap search.",
+  "images": [
+    {
+      "src": "images/projects_TEA_Cars.png",
+      "alt": "Two F1TENTH autonomous race cars on the track"
+    },
+    {
+      "src": "images/TEA_lab_gif.gif",
+      "alt": "F1TENTH defensive maneuvering simulation"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Overview",
+      "body": "Parallel simulation and decision-making framework for multi-agent F1TENTH defensive racing under partial observability."
+    },
+    {
+      "heading": "Roadmap Search implementation",
+      "bullets": [
+        "Implemented initial version of roadmap search from Plaku et. al (2026).",
+        "",
+        ""
+      ]
+    },
+    {
+      "heading": "Game Thoeretic zero-sum game formulation",
+      "bullets": [
+        ""
+      ]
+    }
+    
+  ],
+  "architecture": {
+    "summary": "Parallel F1TENTH simulation and game-theoretic planning loop.",
+    "flow": [
+      "State estimation",
+      "Track Roadmap for oppoenent candidate trajectories",
+      "Stackelberg Blocking Game Formulation",
+      "Defensive Trajectory Execution"
+    ]
+  }
+}

@@ -1,28 +1,51 @@
 {
   "backHref": "missions/projects.html",
   "backLabel": "← Back to Projects",
-  "title": "SubjuGator — Sensor Monitoring",
+  "title": "SubjuGator9",
   "status": "complete",
-  "statusLabel": "complete",
+  "statusLabel": "Complete | Dec 2025",
   "tags": ["Telemetry", "Dashboard", "Sensors", "Python", "ROS"],
-  "github": "",
+  "github": "https://github.com/uf-mil/mil2/tree/Reinforcement_Learning",
   "intro": "Real-time sensor monitoring for the SubjuGator autonomous underwater vehicle at the Machine Intelligence Lab (MIL).",
+  "images": [
+    {
+      "src": "images/sensor_monitoring.png",
+      "alt": "SubjuGator sensor monitoring spike detection in Gazebo and ROS"
+    },
+    {
+      "src": "images/RL_training_loop.png",
+      "alt": "SubjuGator PPO reinforcement learning loop diagram"
+    },
+    {
+      "src": "images/RL_loss.png",
+      "alt": "PPO value loss curves during RL training"
+    }
+  ],
   "sections": [
     {
       "heading": "Overview",
-      "body": "Dynamic sensor Dependency framework for realiable data."
+      "body": "1. Dynamic sensor Dependency framework for realiable data. 2. PPO-base policy for RL"
     },
     {
-      "heading": "Key Features",
+      "heading": "Dynamic Sensor Dependency",
       "bullets": [
         "Live ROS topic subscription and health-status indicators per subsystem.",
-        "Alerting and anomaly highlighting for sensor dropouts or calibration drift.",
-        "Placeholder for UI screenshots, stack details, and test outcomes."
+        "Alerting and highlighting for sensor dropouts or spikes.",
+        "Redundacy check - cross-validation against sensor readings."
+        
+      ]
+    },
+    {
+      "heading": "Reinforcement Learning side-project",
+      "bullets": [
+        "Training a PPO policy for point-to-point navigation.", 
+        "Utilized OpenAI's Gym Library to create detailed observation/action space.", 
+        "Performed Hyperparameter tuning of entropy coefficient."
       ]
     }
   ],
   "architecture": {
-    "summary": "Placeholder for SubjuGator sensor monitoring and RL navigation architecture.",
+    "summary": "SubjuGator sensor monitoring",
     "flow": [
       "SubjuGator Sensors (IMU / DVL / Depth)",
       "Dynamic Sensor Dependency & Filtering",
